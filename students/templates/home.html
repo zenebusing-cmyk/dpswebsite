@@ -1,0 +1,127 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamond Public School, Jalalpur</title>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; background: #f4f7f6; color: #333; }
+        .top-bar { background: #051e4a; color: #ffd700; text-align: center; padding: 6px 15px; font-size: 0.85rem; }
+        header { background: #0b3d91; color: white; padding: 20px; display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .logo-box { width: 90px; height: 90px; border-radius: 50%; background: white; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .logo-box img { width: 100%; height: 100%; object-fit: contain; }
+        nav { background: #072a66; display: flex; justify-content: center; gap: 15px; padding: 12px; flex-wrap: wrap; }
+        nav a, .btn { background: #1453b8; color: white; text-decoration: none; padding: 8px 16px; border-radius: 5px; font-weight: 600; border: none; cursor: pointer; display: inline-block; }
+        nav a:hover, .btn:hover { background: #ffd700; color: #051e4a; }
+        .container { max-width: 1050px; margin: 25px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); border-top: 4px solid #0b3d91; }
+        .card h2 { margin-top: 0; color: #0b3d91; }
+        .notice-item { border-bottom: 1px solid #eee; padding: 10px 0; }
+        .badge { background: #e8f0fe; color: #0b3d91; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; }
+        footer { background: #0b3d91; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        UDISE: 10161700208 &bull; Trust Reg: 21812452021929205508 &bull; Nursery to Class 8 (CBSE Pattern) &bull; Helpline: +91 9304091566 / +91 9155960064
+    </div>
+
+    <header>
+        <div class="logo-box">
+            <img src="{% static 'images/dps_logo.png' %}" alt="DPS Logo">
+        </div>
+        <div>
+            <h1 style="margin:0;">Diamond Public School, Jalalpur</h1>
+            <p style="margin:5px 0 0;">Siswan Main Road, Hasanpura, Siwan, Bihar &bull; Est. 2012</p>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#updates">📢 Updates</a>
+        <a href="#homework">📚 Homework</a>
+        <a href="#exams">📝 Exams</a>
+        <a href="#vacations">🗓️ Vacations</a>
+        <a href="#routine">⏰ Daily Routine</a>
+        <a href="#contact">📞 Contact</a>
+        <a href="/admin/" style="background:#d97706;">🔐 Admin Panel</a>
+    </nav>
+
+    <div class="container">
+        <div class="card" id="updates">
+            <h2>📢 Latest Updates</h2>
+            {% for item in updates %}
+                <div class="notice-item">
+                    <strong>{{ item.title }}</strong> <span class="badge">{{ item.created_at|date:"M d" }}</span>
+                    <p>{{ item.description }}</p>
+                </div>
+            {% empty %}
+                <p>No new updates posted yet. Click Admin Panel to add one.</p>
+            {% endfor %}
+        </div>
+
+        <div class="card" id="homework">
+            <h2>📚 Daily Homework</h2>
+            {% for item in homeworks %}
+                <div class="notice-item">
+                    <strong>{{ item.title }}</strong> {% if item.student_class %}<span class="badge">{{ item.student_class }}</span>{% endif %}
+                    <p>{{ item.description }}</p>
+                </div>
+            {% empty %}
+                <p>No homework uploaded today.</p>
+            {% endfor %}
+        </div>
+
+        <div class="card" id="exams">
+            <h2>📝 Exam Information</h2>
+            {% for item in exams %}
+                <div class="notice-item">
+                    <strong>{{ item.title }}</strong> {% if item.student_class %}<span class="badge">{{ item.student_class }}</span>{% endif %}
+                    <p>{{ item.description }}</p>
+                </div>
+            {% empty %}
+                <p>Exam timetables will be updated here soon.</p>
+            {% endfor %}
+        </div>
+
+        <div class="card" id="vacations">
+            <h2>🗓️ Vacation Notices</h2>
+            {% for item in vacations %}
+                <div class="notice-item">
+                    <strong>{{ item.title }}</strong>
+                    <p>{{ item.description }}</p>
+                </div>
+            {% empty %}
+                <p>No holiday circulars at the moment.</p>
+            {% endfor %}
+        </div>
+
+        <div class="card" id="routine">
+            <h2>⏰ Morning Assembly & Routine</h2>
+            <p><strong>Assembly Order:</strong></p>
+            <ol>
+                <li>English Prayer &amp; National Pledge</li>
+                <li>Group Song &amp; Daily News (English/Hindi)</li>
+                <li>Daily General Knowledge Quiz</li>
+                <li>National Anthem</li>
+            </ol>
+            <p><strong>Weekly Focus (Mon–Sat):</strong> English Thought, Hindi/Urdu Thought, GK Quiz, Current Affairs, English Speaking, and Saturday Drawing &amp; Principal Speech.</p>
+        </div>
+
+        <div class="card" id="contact">
+            <h2>📞 School &amp; Trust Details</h2>
+            <p><strong>Campus:</strong> Siswan Main Road, Jalalpur, Hasanpura, Siwan, Bihar</p>
+            <p><strong>Managed By:</strong> SEWCT (Bihar Govt. Affiliated, CBSE Pattern)</p>
+            <p><strong>Principal:</strong> Shams Tabrez (M.Sc. Biochemistry)</p>
+            <a href="tel:+919304091566" class="btn">Call +91 9304091566</a>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Diamond Public School, Jalalpur | UDISE: 10161700208
+    </footer>
+
+</body>
+</html>
