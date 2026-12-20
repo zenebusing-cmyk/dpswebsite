@@ -130,6 +130,7 @@
             <button class="nav-btn" onclick="filterCards('vacations', this)">Vacations</button>
             <button class="nav-btn" onclick="filterCards('routine', this)">Routine</button>
             <a href="#admissions" class="nav-btn">Admissions &amp; Fees</a>
+            <a href="#faculty" class="nav-btn">Faculty</a>
             {% if user.is_authenticated and user.is_staff %}
                 <button class="btn-coral" onclick="openDrawer('homework')">+ Quick Post</button>
                 <form method="POST" action="/logout/" style="display:inline;">
@@ -193,6 +194,75 @@
         </div>
     </section>
 
+            <!-- Editable Morning Assembly & Routine -->
+        <div class="card" id="routine">
+            <div class="card-header">
+                <h2>⏰ Morning Assembly &amp; Routine</h2>
+                {% if user.is_authenticated and user.is_staff %}
+                    <button class="plus-circle" title="Edit Routine" onclick="openRoutineDrawer()" style="font-size: 0.95rem;">✎</button>
+                {% endif %}
+            </div>
+            <div style="margin-bottom: 10px;">
+                <span class="pill pill-coral">🕒 {{ routine.school_timings }}</span>
+            </div>
+            <div style="font-size: 0.92rem; color: var(--ink); margin-bottom: 12px; background: var(--cream); padding: 12px 14px; border-radius: 12px;">
+                {{ routine.assembly_steps|linebreaksbr }}
+            </div>
+            <p style="font-size: 0.88rem; background: var(--sage-light); color: var(--sage-dark); padding: 12px 14px; border-radius: 12px;">
+                <strong>Mon–Sat Focus:</strong> {{ routine.weekly_focus }}
+            </p>
+        </div>
+
+        <!-- School Heritage, Stats & Morning Prayer -->
+    <section id="heritage" style="max-width: 1180px; margin: 0 auto 44px; padding: 0 24px;">
+        <!-- 4 Key School Stats -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-bottom: 24px;">
+            <div class="card" style="text-align: center; padding: 20px;">
+                <strong style="font-size: 1.85rem; font-weight: 800; color: var(--coral); display: block;">14+</strong>
+                <span style="font-size: 0.85rem; font-weight: 700; color: var(--muted);">Years of Excellence (Est. 2012)</span>
+            </div>
+            <div class="card" style="text-align: center; padding: 20px;">
+                <strong style="font-size: 1.85rem; font-weight: 800; color: var(--sage-dark); display: block;">Nursery–8th</strong>
+                <span style="font-size: 0.85rem; font-weight: 700; color: var(--muted);">CBSE Pattern English Medium</span>
+            </div>
+            <div class="card" style="text-align: center; padding: 20px;">
+                <strong style="font-size: 1.85rem; font-weight: 800; color: var(--coral); display: block;">13+</strong>
+                <span style="font-size: 0.85rem; font-weight: 700; color: var(--muted);">Dedicated Educators</span>
+            </div>
+            <div class="card" style="text-align: center; padding: 20px;">
+                <strong style="font-size: 1.85rem; font-weight: 800; color: var(--sage-dark); display: block;">₹500/mo</strong>
+                <span style="font-size: 0.85rem; font-weight: 700; color: var(--muted);">Affordable Starting Tuition</span>
+            </div>
+        </div>
+
+        <!-- Heritage & Morning Prayer Two-Column Banner -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+            <div class="card" style="background: var(--white);">
+                <span class="pill" style="margin-bottom: 10px; display: inline-block;">🏛️ Our Heritage &amp; Trust</span>
+                <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--ink); margin-bottom: 10px;">A School with a Difference</h3>
+                <p style="font-size: 0.92rem; color: var(--muted); margin-bottom: 12px;">
+                    Established in <strong>2012</strong> at Hasanpura, Jalalpur (Siwan), <strong>Diamond Public School</strong> is affiliated to the <strong>Government of Bihar</strong> (CBSE Pattern) and managed by <strong>Shiksha Educational Welfare &amp; Charitable Trust (SEWCT)</strong>.
+                </p>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <span class="pill">UDISE: 10161700208</span>
+                    <span class="pill">Sister Campuses: PPS &bull; NPPS &bull; NPPSA</span>
+                </div>
+            </div>
+
+            <div class="card" style="background: var(--sage-light); border: 1px solid rgba(103,123,102,0.25);">
+                <span class="pill pill-coral" style="margin-bottom: 10px; display: inline-block;">🤲 Daily Morning Prayer</span>
+                <h3 style="font-size: 1.3rem; font-weight: 800; color: var(--sage-dark); margin-bottom: 10px;">School Motto &amp; Supplication</h3>
+                <blockquote style="font-size: 1rem; font-style: italic; font-weight: 600; color: var(--ink); background: var(--white); padding: 14px 16px; border-radius: 14px; border-left: 4px solid var(--coral); margin-bottom: 10px;">
+                    “Our Lord, equip us with good knowledge, forbearance, and perseverance.”
+                </blockquote>
+                <p style="font-size: 0.84rem; color: var(--sage-dark); font-weight: 600;">
+                    Recited together every morning during assembly to inspire humility, focus, and character.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
     <section class="sage-banner">
         <div>
             <h2>Leadership &amp; Mentorship</h2>
@@ -230,6 +300,58 @@
             {% endfor %}
         </div>
     </section>
+
+        <!-- Faculty & Staff Directory -->
+    <section id="faculty" style="max-width: 1180px; margin: 0 auto 44px; padding: 0 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 22px;">
+            <div>
+                <h2 style="font-size: 1.65rem; font-weight: 800; color: var(--ink);">👩‍🏫 Our Educators &amp; Administrative Team</h2>
+                <p style="color: var(--muted); font-size: 0.92rem;">Dedicated teachers and coordinators guiding every student at Diamond Public School.</p>
+            </div>
+            {% if user.is_authenticated and user.is_staff %}
+                <button class="btn-coral" onclick="openStaffDrawer()">+ Add Teacher / Staff</button>
+            {% endif %}
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px;">
+            {% for staff in staff_members %}
+                <div class="card" style="text-align: center; padding: 22px 18px; position: relative;">
+                    {% if staff.photo %}
+                        <img src="{{ staff.photo.url }}" alt="{{ staff.name }}" style="width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin: 0 auto 12px; border: 3px solid var(--sage-light);">
+                    {% else %}
+                        <div style="width: 96px; height: 96px; border-radius: 50%; background: var(--sage-light); color: var(--sage-dark); font-size: 2rem; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+                            {{ staff.name|slice:":1"|upper }}
+                        </div>
+                    {% endif %}
+
+                    <span class="pill pill-coral" style="margin-bottom: 6px; display: inline-block;">{{ staff.designation }}</span>
+                    <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--ink);">{{ staff.name }}</h3>
+                    {% if staff.qualification %}
+                        <p style="font-size: 0.84rem; color: var(--sage-dark); font-weight: 600; margin-top: 2px;">{{ staff.qualification }}</p>
+                    {% endif %}
+
+                    <div style="margin-top: 8px; display: flex; justify-content: center; gap: 6px; flex-wrap: wrap;">
+                        {% if staff.subject %}<span class="pill">📚 {{ staff.subject }}</span>{% endif %}
+                        {% if staff.experience %}<span class="pill">⭐ {{ staff.experience }}</span>{% endif %}
+                    </div>
+
+                    {% if user.is_authenticated and user.is_staff %}
+                        <form method="POST" style="margin-top: 12px;" onsubmit="return confirm('Remove {{ staff.name }} from faculty?');">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="delete_staff">
+                            <input type="hidden" name="item_id" value="{{ staff.id }}">
+                            <button type="submit" class="del-btn">🗑️ Remove</button>
+                        </form>
+                    {% endif %}
+                </div>
+            {% empty %}
+                <div class="card" style="grid-column: 1 / -1; text-align: center; color: var(--muted);">
+                    No faculty members listed yet. {% if user.is_authenticated and user.is_staff %}Click <strong>+ Add Teacher / Staff</strong> above to build your team directory.{% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
 
     <h2 class="section-title" id="portal">&bull; Campus Notice Board &amp; Homework &bull;</h2>
 
@@ -376,8 +498,7 @@
             </p>
         </div>
     </div>
-
-        <!-- Admissions & Fee Structure Section -->
+    <!-- Admissions & Fee Structure Section -->
     <section id="admissions" style="max-width: 1180px; margin: 0 auto 48px; padding: 0 24px;">
         <div style="background: var(--white); border-radius: 26px; padding: 32px; border: 1px solid var(--cream-dark); box-shadow: 0 6px 24px rgba(30,38,32,0.04);">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--cream-dark);">
@@ -386,18 +507,19 @@
                     <h2 style="font-size: 1.65rem; font-weight: 800; color: var(--ink);">Admissions &amp; Fee Structure</h2>
                     <p style="color: var(--muted); font-size: 0.92rem;">Affordable, transparent CBSE-pattern education from Nursery to Class 8 with zero hidden charges.</p>
                 </div>
-                {% if user.is_authenticated and user.is_staff %}
-                    <button class="btn-coral" onclick="openFeeDrawer()">+ Add Fee Tier</button>
-                {% else %}
-                    <a href="tel:+919304091566" class="btn-coral">📞 Call for Admission</a>
-                {% endif %}
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn-coral" onclick="openInquiryDrawer()">📝 Apply Online (2026–27)</button>
+                    {% if user.is_authenticated and user.is_staff %}
+                        <button class="btn-cream" style="border: 1px solid var(--cream-dark);" onclick="openFeeDrawer()">+ Add Fee Tier</button>
+                    {% endif %}
+                </div>
             </div>
 
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; align-items: start;">
                 <!-- Fee Cards -->
                 <div>
                     <h3 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 12px; color: var(--sage-dark);">💰 Monthly &amp; Admission Fees</h3>
-                                       {% for fee in fees %}
+                    {% for fee in fees %}
                         <div class="notice-item" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
                             <div style="width: 100%;">
                                 <strong style="font-size: 1.05rem; color: var(--ink);">{{ fee.class_group }}</strong>
@@ -434,7 +556,6 @@
                             {% endif %}
                         </div>
                     {% empty %}
-
                         <div class="notice-item">
                             <strong>Nursery to Class 8 (CBSE Pattern)</strong>
                             <div style="margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap;">
@@ -461,10 +582,61 @@
                     </div>
                 </div>
             </div>
+
+            {% if user.is_authenticated and user.is_staff %}
+                <div style="margin-top: 28px; padding-top: 22px; border-top: 2px dashed var(--cream-dark);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                        <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--sage-dark);">
+                            📥 Parent Admission Inquiries ({{ inquiries|length }})
+                        </h3>
+                    </div>
+
+                    {% for inq in inquiries %}
+                        <div class="notice-item" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-left: 4px solid {% if inq.status == 'admitted' %}#16a34a{% elif inq.status == 'contacted' %}#eab308{% else %}var(--coral){% endif %};">
+                            <div>
+                                <div class="notice-meta">
+                                    <span class="pill pill-coral">{{ inq.applying_for_class }}</span>
+                                    <span class="pill">{{ inq.submitted_at|date:"M d, Y" }}</span>
+                                    <span class="pill" style="background: #e0e7ff; color: #1e40af;">{{ inq.get_status_display }}</span>
+                                </div>
+                                <strong style="font-size: 1rem;">{{ inq.student_name }}</strong>
+                                <span style="font-size: 0.88rem; color: var(--muted);"> &bull; Parent: {{ inq.parent_name }}</span>
+                                <div style="font-size: 0.88rem; margin-top: 4px;">
+                                    📞 <a href="tel:{{ inq.phone }}" style="color: var(--sage-dark); font-weight: 700; text-decoration: none;">{{ inq.phone }}</a>
+                                    {% if inq.village_or_address %} &bull; 📍 {{ inq.village_or_address }}{% endif %}
+                                </div>
+                                {% if inq.message %}<p style="font-size: 0.84rem; color: var(--muted); margin-top: 4px;">"{{ inq.message }}"</p>{% endif %}
+                            </div>
+
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <form method="POST" style="display: flex; gap: 6px; align-items: center;">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="update_inquiry_status">
+                                    <input type="hidden" name="item_id" value="{{ inq.id }}">
+                                    <select name="status" onchange="this.form.submit()" style="padding: 5px 10px; border-radius: 999px; border: 1px solid #cbd5e1; font-size: 0.78rem; font-weight: 700; background: white;">
+                                        <option value="new" {% if inq.status == 'new' %}selected{% endif %}>New Inquiry</option>
+                                        <option value="contacted" {% if inq.status == 'contacted' %}selected{% endif %}>Called / Contacted</option>
+                                        <option value="admitted" {% if inq.status == 'admitted' %}selected{% endif %}>Admitted</option>
+                                    </select>
+                                </form>
+
+                                <form method="POST" onsubmit="return confirm('Delete this admission inquiry?');">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="delete_inquiry">
+                                    <input type="hidden" name="item_id" value="{{ inq.id }}">
+                                    <button type="submit" class="del-btn">🗑️</button>
+                                </form>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <p style="color: var(--muted); font-size: 0.9rem;">No online admission inquiries submitted yet.</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
         </div>
     </section>
 
-        <!-- Slide-Out Drawer 4: Add Fee Tier -->
+
        <!-- Slide-Out Drawer 4: Class-Wise Fee Structure -->
     <div class="modal-overlay" id="feeModal">
         <div class="drawer">
@@ -671,6 +843,150 @@
         </div>
     </div>
 
+        <!-- Slide-Out Drawer 5: Add Teacher / Staff -->
+    <div class="modal-overlay" id="staffModal">
+        <div class="drawer">
+            <div class="drawer-header">
+                <h3 style="font-weight: 800;">👩‍🏫 Add Faculty / Staff Member</h3>
+                <button class="close-btn" onclick="closeModals()">&times;</button>
+            </div>
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="add_staff">
+
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" name="name" required placeholder="e.g., Ishaque, Akhilesh Kumar Pandey">
+                </div>
+
+                <div class="form-group">
+                    <label>Role / Designation *</label>
+                    <input type="text" name="designation" required placeholder="e.g., Assistant Principal, Controller, Senior Teacher">
+                </div>
+
+                <div class="form-group">
+                    <label>Qualification (Optional)</label>
+                    <input type="text" name="qualification" placeholder="e.g., B.A., D.El.Ed., M.Sc., B.Ed.">
+                </div>
+
+                <div class="form-group">
+                    <label>Subject / Department (Optional)</label>
+                    <input type="text" name="subject" placeholder="e.g., Mathematics, English, Primary Wing">
+                </div>
+
+                <div class="form-group">
+                    <label>Experience (Optional)</label>
+                    <input type="text" name="experience" placeholder="e.g., 7 Years">
+                </div>
+
+                <div class="form-group">
+                    <label>Display Priority (Lower number shows first)</label>
+                    <input type="number" name="display_order" value="10" min="1" max="100">
+                </div>
+
+                <div class="form-group">
+                    <label>Photo (Optional - PNG / JPG)</label>
+                    <input type="file" name="photo" accept=".png,.jpg,.jpeg">
+                </div>
+
+                <button type="submit" class="submit-btn">Save Faculty Member</button>
+            </form>
+        </div>
+    </div>
+
+        <!-- Slide-Out Drawer 6: Edit Morning Assembly & Routine -->
+    <div class="modal-overlay" id="routineModal">
+        <div class="drawer">
+            <div class="drawer-header">
+                <h3 style="font-weight: 800;">⏰ Edit Assembly &amp; Routine</h3>
+                <button class="close-btn" onclick="closeModals()">&times;</button>
+            </div>
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="save_routine">
+
+                <div class="form-group">
+                    <label>Campus / School Timings *</label>
+                    <input type="text" name="school_timings" required value="{{ routine.school_timings }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Morning Assembly Sequence *</label>
+                    <textarea name="assembly_steps" rows="5" required>{{ routine.assembly_steps }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Mon–Sat Weekly Focus *</label>
+                    <textarea name="weekly_focus" rows="3" required>{{ routine.weekly_focus }}</textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Save Routine</button>
+            </form>
+        </div>
+    </div>
+
+        <!-- Slide-Out Drawer 7: Parent Online Admission Inquiry -->
+    <div class="modal-overlay" id="inquiryModal">
+        <div class="drawer">
+            <div class="drawer-header">
+                <h3 style="font-weight: 800;">📝 Admission Inquiry (2026–27)</h3>
+                <button class="close-btn" onclick="closeModals()">&times;</button>
+            </div>
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="submit_inquiry">
+
+                <div class="form-group">
+                    <label>Student's Full Name *</label>
+                    <input type="text" name="student_name" required placeholder="Enter child's full name">
+                </div>
+
+                <div class="form-group">
+                    <label>Applying For Class *</label>
+                    <select name="applying_for_class" required>
+                        <option value="">-- Select Class --</option>
+                        <option value="Nursery">Nursery</option>
+                        <option value="LKG">LKG</option>
+                        <option value="UKG">UKG</option>
+                        <option value="Class 1">Class 1</option>
+                        <option value="Class 2">Class 2</option>
+                        <option value="Class 3">Class 3</option>
+                        <option value="Class 4">Class 4</option>
+                        <option value="Class 5">Class 5</option>
+                        <option value="Class 6">Class 6</option>
+                        <option value="Class 7">Class 7</option>
+                        <option value="Class 8">Class 8</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Parent / Guardian Name *</label>
+                    <input type="text" name="parent_name" required placeholder="Enter father's or mother's name">
+                </div>
+
+                <div class="form-group">
+                    <label>Mobile / WhatsApp Number *</label>
+                    <input type="tel" name="phone" required placeholder="e.g., +91 9876543210">
+                </div>
+
+                <div class="form-group">
+                    <label>Village / Address (Optional)</label>
+                    <input type="text" name="village_or_address" placeholder="e.g., Jalalpur, Hasanpura, Siwan">
+                </div>
+
+                <div class="form-group">
+                    <label>Questions or Transport Requirement (Optional)</label>
+                    <textarea name="message" rows="3" placeholder="e.g., Need school van from Hasanpura..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Admission Inquiry</button>
+            </form>
+        </div>
+    </div>
+
+
+
+
     <!-- Warm Editorial Footer -->
     <footer>
         <div class="footer-grid">
@@ -697,6 +1013,12 @@
         function openFeeDrawer() {
              document.getElementById('feeModal').style.display = 'flex';
         }
+
+        function openInquiryDrawer() { document.getElementById('inquiryModal').style.display = 'flex'; }
+
+
+        function openRoutineDrawer() { document.getElementById('routineModal').style.display = 'flex'; }
+
 
         function filterCards(id, btn) {
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -756,6 +1078,8 @@
         function closeModals() {
             document.querySelectorAll('.modal-overlay').forEach(m => m.style.display = 'none');
         }
+
+        function openStaffDrawer() { document.getElementById('staffModal').style.display = 'flex'; }
 
         function toggleAdmissionInput(isFree) {
     const group = document.getElementById('admissionFeeGroup');

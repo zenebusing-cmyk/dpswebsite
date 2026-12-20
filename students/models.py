@@ -54,3 +54,58 @@ class FeeStructure(models.Model):
 
     def __str__(self):
         return f"{self.class_group} - {self.tuition_fee}"
+    
+class StaffMember(models.Model):
+    name = models.CharField(max_length=100)
+    designation = models.CharField(max_length=100, help_text="e.g., Assistant Principal, Teacher In-Charge, TGT Science, PRT")
+    qualification = models.CharField(max_length=100, blank=True, help_text="e.g., B.A., D.El.Ed., M.Sc., B.Ed.")
+    subject = models.CharField(max_length=100, blank=True, help_text="e.g., Mathematics, English, All Subjects")
+    experience = models.CharField(max_length=50, blank=True, help_text="e.g., 8 Years")
+    photo = models.ImageField(upload_to='staff/', blank=True, null=True)
+    display_order = models.PositiveIntegerField(default=10, help_text="Lower numbers appear first (e.g., 1, 2, 3)")
+
+    class Meta:
+        ordering = ['display_order', 'name']
+
+    def __str__(self):
+        return f"{self.name} ({self.designation})"
+
+
+class SchoolRoutine(models.Model):
+    assembly_steps = models.TextField(
+        default="1. English School Prayer & National Pledge\n2. Group Song & Daily News (English / Hindi)\n3. General Knowledge Quiz & Principal Address\n4. National Anthem",
+        help_text="Enter each assembly activity on a new line"
+    )
+    weekly_focus = models.TextField(
+        default="English Thought, Hindi/Urdu Thought, GK Quiz, Current Affairs, English Speaking, and Saturday Drawing.",
+        help_text="Mon–Sat daily focus activities"
+    )
+    school_timings = models.CharField(
+        max_length=150,
+        default="8:00 AM – 1:30 PM (Monday to Saturday)",
+        help_text="e.g., Summer: 7:30 AM – 12:30 PM | Winter: 8:30 AM – 2:00 PM"
+    )
+
+    def __str__(self):
+        return "Campus Assembly & Daily Routine"
+
+class AdmissionInquiry(models.Model):
+    STATUS_CHOICES = [
+        ('new', 'New Inquiry'),
+        ('contacted', 'Called / Contacted'),
+        ('admitted', 'Admitted'),
+    ]
+    student_name = models.CharField(max_length=100)
+    parent_name = models.CharField(max_length=100)
+    phone = models.CharField(max_length=20)
+    applying_for_class = models.CharField(max_length=50, help_text="e.g., Nursery, LKG, Class 1, Class 5")
+    village_or_address = models.CharField(max_length=200, blank=True)
+    message = models.TextField(blank=True)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='new')
+    submitted_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-submitted_at']
+
+    def __str__(self):
+        return f"{self.student_name} ({self.applying_for_class}) - {self.phone}"
