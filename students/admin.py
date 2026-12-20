@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Notice, Leadership, TourPhoto
+from .models import Notice, Leadership, TourPhoto, FeeStructure
 
 @admin.register(Notice)
 class NoticeAdmin(admin.ModelAdmin):
@@ -9,3 +9,4 @@ class NoticeAdmin(admin.ModelAdmin):
 
 admin.site.register(Leadership)
 admin.site.register(TourPhoto)
+admin.site.register(FeeStructure)

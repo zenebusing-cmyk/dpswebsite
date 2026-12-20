@@ -8,115 +8,139 @@
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
-            --navy: #0a2463;
-            --navy-dark: #06163d;
-            --gold: #eab308;
-            --gold-hover: #ca8a04;
-            --bg: #f1f5f9;
-            --card: #ffffff;
-            --text: #1e293b;
-            --muted: #64748b;
+            --cream: #f7f5f0;
+            --cream-dark: #ede9df;
+            --sage: #677b66;
+            --sage-dark: #4f614e;
+            --sage-light: #e4e9e2;
+            --coral: #e07a5f;
+            --coral-hover: #c9654b;
+            --ink: #1e2620;
+            --muted: #5c665e;
+            --white: #ffffff;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.6; }
 
-        /* Top Bar & Header */
-        .top-bar { background: var(--navy-dark); color: #fde047; text-align: center; padding: 8px 16px; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.3px; }
-        header { background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, #1e40af 100%); color: white; padding: 32px 20px; text-align: center; position: relative; }
-        .header-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; }
-        .logo-box { width: 96px; height: 96px; border-radius: 50%; background: white; padding: 4px; box-shadow: 0 8px 20px rgba(0,0,0,0.3); overflow: hidden; flex-shrink: 0; }
-        .logo-box img { width: 100%; height: 100%; object-fit: contain; }
-        .school-title h1 { font-size: 2.1rem; font-weight: 800; letter-spacing: -0.5px; }
-        .school-title p { color: #cbd5e1; font-size: 0.98rem; margin-top: 4px; }
+        .top-bar { background: var(--sage-dark); color: #f4f1ea; text-align: center; padding: 7px 16px; font-size: 0.8rem; font-weight: 500; }
 
-        /* Sticky Navigation */
-        nav { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 50; box-shadow: 0 4px 12px rgba(0,0,0,0.06); padding: 12px 16px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-        .nav-btn { background: #e2e8f0; color: var(--navy-dark); border: none; padding: 9px 16px; border-radius: 999px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
-        .nav-btn:hover, .nav-btn.active { background: var(--navy); color: white; transform: translateY(-1px); }
-        .nav-btn.staff-btn { background: var(--gold); color: var(--navy-dark); font-weight: 700; }
-        .nav-btn.staff-btn:hover { background: var(--gold-hover); color: white; }
+        nav { max-width: 1180px; margin: 0 auto; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+        .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+        .brand-logo { width: 46px; height: 46px; border-radius: 50%; background: var(--sage-dark); padding: 3px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .brand-logo img { width: 100%; height: 100%; object-fit: contain; background: white; border-radius: 50%; }
+        .brand-text strong { display: block; font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
+        .brand-text small { font-size: 0.78rem; color: var(--muted); }
 
-        /* Alert Toast */
-        .toast { max-width: 1100px; margin: 16px auto 0; background: #dcfce7; color: #166534; padding: 12px 20px; border-radius: 10px; border-left: 5px solid #16a34a; font-weight: 600; }
+        .nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .nav-btn { background: transparent; color: var(--ink); border: none; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: 0.2s; text-decoration: none; }
+        .nav-btn:hover, .nav-btn.active { background: var(--sage-light); color: var(--sage-dark); }
+        .btn-coral { background: var(--coral); color: white; border: none; padding: 10px 20px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: 0.2s; }
+        .btn-coral:hover { background: var(--coral-hover); transform: translateY(-1px); }
 
-        /* Main Layout */
-        .container { max-width: 1150px; margin: 28px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 24px; }
-        .card { background: var(--card); padding: 24px; border-radius: 16px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); border: 1px solid #e2e8f0; transition: transform 0.2s; }
-        .card:hover { transform: translateY(-2px); }
-        .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f1f5f9; padding-bottom: 12px; margin-bottom: 16px; gap: 10px; }
-        .card-header h2 { font-size: 1.25rem; color: var(--navy); font-weight: 700; }
+        .toast { max-width: 1140px; margin: 10px auto; background: #dce8db; color: #274226; padding: 12px 20px; border-radius: 14px; font-weight: 600; }
 
-        /* Action Side Buttons inside Cards */
-        .add-side-btn { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
-        .add-side-btn:hover { background: #1d4ed8; color: white; }
+        .hero { max-width: 1180px; margin: 10px auto 36px; padding: 20px 24px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; }
+        @media (max-width: 850px) { .hero { grid-template-columns: 1fr; } }
+        .hero h1 { font-size: 2.8rem; font-weight: 800; line-height: 1.15; color: var(--ink); margin-bottom: 16px; letter-spacing: -0.8px; }
+        .hero p.lead { color: var(--muted); font-size: 1.05rem; max-width: 480px; margin-bottom: 24px; }
+        .hero-badges { display: flex; gap: 22px; margin-top: 32px; flex-wrap: wrap; }
+        .mini-badge { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+        .mini-icon { width: 38px; height: 38px; border-radius: 50%; background: var(--sage-light); color: var(--sage-dark); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
 
-        /* Notice Items */
-        .notice-item { padding: 14px; background: #f8fafc; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid var(--navy); }
-        .notice-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
-        .badge { background: #dbeafe; color: #1e40af; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
-        .badge-gold { background: #fef9c3; color: #854d0e; }
-        .file-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; background: var(--navy); color: white; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; font-weight: 600; }
-        .file-link:hover { background: #1e40af; }
+        .hero-visual { position: relative; background: var(--sage-light); border-radius: 80px 20px 80px 20px; padding: 36px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 360px; box-shadow: inset 0 0 0 1px rgba(103,123,102,0.15); }
+        .hero-visual img.crest { width: 170px; height: 170px; border-radius: 50%; background: white; padding: 8px; box-shadow: 0 16px 35px rgba(30,38,32,0.14); object-fit: contain; margin-bottom: 16px; }
+        .floating-pill { position: absolute; bottom: 24px; right: 24px; background: white; padding: 10px 16px; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); font-size: 0.82rem; font-weight: 700; color: var(--sage-dark); }
 
-        /* Leadership & Gallery Full-Width Sections */
-        .full-section { max-width: 1150px; margin: 36px auto; padding: 0 20px; }
-        .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-        .section-head h2 { font-size: 1.5rem; color: var(--navy); }
-        .leader-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-        .leader-card { background: white; padding: 24px; border-radius: 16px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 4px solid var(--gold); }
-        .leader-card img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--navy); margin-bottom: 12px; }
+        .highlights { max-width: 1180px; margin: 0 auto 40px; padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; border-top: 1px solid var(--cream-dark); border-bottom: 1px solid var(--cream-dark); }
+        .hl-item h4 { font-size: 0.98rem; font-weight: 700; margin: 8px 0 4px; color: var(--ink); }
+        .hl-item p { font-size: 0.84rem; color: var(--muted); }
+        .hl-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--sage-light); color: var(--sage-dark); display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem; }
 
-        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
-        .gallery-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
-        .gallery-card img { width: 100%; height: 180px; object-fit: cover; display: block; }
-        .gallery-card p { padding: 10px 14px; font-weight: 600; font-size: 0.9rem; }
+        .sage-banner { max-width: 1140px; margin: 0 auto 44px; background: var(--sage); color: white; border-radius: 28px; padding: 40px 36px; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 32px; align-items: center; }
+        @media (max-width: 850px) { .sage-banner { grid-template-columns: 1fr; padding: 28px 20px; } }
+        .sage-banner h2 { font-size: 2rem; font-weight: 800; line-height: 1.2; margin-bottom: 12px; }
+        .sage-banner p.sub { color: #e4e9e2; font-size: 0.95rem; margin-bottom: 20px; }
+        .btn-cream { background: var(--cream); color: var(--ink); border: none; padding: 10px 20px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+        .leader-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; text-align: center; }
+        .leader-circle img { width: 135px; height: 135px; border-radius: 50%; object-fit: cover; border: 4px solid rgba(255,255,255,0.28); margin-bottom: 10px; background: var(--sage-dark); }
+        .leader-circle h3 { font-size: 1.05rem; font-weight: 700; }
+        .leader-circle span { display: block; font-size: 0.82rem; color: #dce4db; }
+        .leader-circle strong { display: inline-block; margin-top: 6px; font-size: 0.85rem; color: #fde68a; }
 
-        /* Slide-Out Drawer Modal for Principal */
-        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); z-index: 100; justify-content: flex-end; }
-        .drawer { background: white; width: 100%; max-width: 440px; height: 100%; padding: 28px; overflow-y: auto; box-shadow: -10px 0 30px rgba(0,0,0,0.2); animation: slideIn 0.25s ease; }
-        @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
-        .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #f1f5f9; padding-bottom: 12px; }
-        .close-btn { background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; }
+        .section-title { text-align: center; font-size: 1.65rem; font-weight: 800; margin-bottom: 24px; color: var(--ink); }
+        .container { max-width: 1180px; margin: 0 auto 44px; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 24px; }
+        .card { background: var(--white); padding: 24px; border-radius: 22px; box-shadow: 0 6px 24px rgba(30,38,32,0.04); border: 1px solid var(--cream-dark); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--cream-dark); }
+        .card-header h2 { font-size: 1.2rem; font-weight: 800; color: var(--ink); }
+        .plus-circle { width: 32px; height: 32px; border-radius: 50%; background: var(--sage); color: white; border: none; font-size: 1.2rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: 0.2s; }
+        .plus-circle:hover { background: var(--coral); transform: scale(1.08); }
+
+        .notice-item { background: var(--cream); padding: 14px 16px; border-radius: 14px; margin-bottom: 12px; }
+        .notice-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+        .pill { background: var(--sage-light); color: var(--sage-dark); padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+        .pill-coral { background: #fbe5df; color: #a8472e; }
+        .file-btn { display: inline-block; margin-top: 8px; background: var(--sage-dark); color: white; text-decoration: none; padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+
+        /* Delete Button */
+        .del-btn { background: #fee2e2; color: #b91c1c; border: none; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+        .del-btn:hover { background: #dc2626; color: white; }
+
+        .gallery-wrap { max-width: 1180px; margin: 0 auto 48px; padding: 0 24px; }
+        .gallery-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+        .gallery-card { background: white; border-radius: 18px; overflow: hidden; border: 1px solid var(--cream-dark); box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
+        .gallery-card img { width: 100%; height: 190px; object-fit: cover; display: block; }
+        .gallery-card p { padding: 12px 16px; font-weight: 700; font-size: 0.9rem; }
+
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(30, 38, 32, 0.55); z-index: 100; justify-content: flex-end; }
+        .drawer { background: var(--cream); width: 100%; max-width: 440px; height: 100%; padding: 28px; overflow-y: auto; box-shadow: -10px 0 30px rgba(0,0,0,0.18); }
+        .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--cream-dark); }
+        .close-btn { background: var(--sage-light); border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; }
         .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 6px; color: var(--navy-dark); }
-        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 0.95rem; }
-        .submit-btn { width: 100%; background: var(--navy); color: white; border: none; padding: 12px; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; }
-        .submit-btn:hover { background: #1e40af; }
+        .form-group label { display: block; font-weight: 700; font-size: 0.85rem; margin-bottom: 6px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 14px; border: 1px solid #d5d0c5; background: white; border-radius: 12px; font-family: inherit; }
+        .submit-btn { width: 100%; background: var(--coral); color: white; border: none; padding: 13px; border-radius: 999px; font-weight: 700; font-size: 1rem; cursor: pointer; }
+        .submit-btn:hover { background: var(--coral-hover); }
 
-        footer { background: var(--navy-dark); color: #cbd5e1; text-align: center; padding: 28px 20px; margin-top: 50px; font-size: 0.9rem; }
+        footer { background: var(--cream-dark); color: var(--ink); padding: 40px 24px 0; margin-top: 40px; }
+        .footer-grid { max-width: 1140px; margin: 0 auto 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+        .footer-bottom { background: var(--sage); color: #f4f1ea; text-align: center; padding: 14px; margin: 0 -24px; font-size: 0.85rem; }
     </style>
 </head>
 <body>
 
     <div class="top-bar">
-        UDISE: 10161700208 &bull; Trust Reg: 21812452021929205508 &bull; Nursery to Class 8 (CBSE Pattern) &bull; Helpline: +91 9304091566 / +91 9155960064
+        UDISE: 10161700208 &bull; Trust Reg: 21812452021929205508 &bull; Nursery to Class 8 (CBSE Pattern) &bull; Helpline: +91 9304091566
     </div>
 
-    <header>
-        <div class="header-inner">
-            <div class="logo-box">
-                <img src="{% static 'images/dps_logo.png' %}" alt="Diamond Public School Logo">
-            </div>
-            <div class="school-title" style="text-align: left;">
-                <h1>Diamond Public School, Jalalpur</h1>
-                <p>Siswan Main Road, Hasanpura, Siwan, Bihar &bull; Managed by SEWCT (Est. 2012)</p>
-            </div>
-        </div>
-    </header>
-
     <nav>
-        <button class="nav-btn active" onclick="filterCards('all', this)">🏫 All</button>
-        <button class="nav-btn" onclick="filterCards('homework', this)">📚 Homework</button>
-        <button class="nav-btn" onclick="filterCards('updates', this)">📢 Updates</button>
-        <button class="nav-btn" onclick="filterCards('exams', this)">📝 Exams</button>
-        <button class="nav-btn" onclick="filterCards('vacations', this)">🗓️ Vacations</button>
-        <button class="nav-btn" onclick="filterCards('routine', this)">⏰ Routine</button>
-        {% if user.is_authenticated and user.is_staff %}
-            <button class="nav-btn staff-btn" onclick="openDrawer('homework')">+ Quick Post</button>
-            <a href="/admin/logout/" class="nav-btn">Logout ({{ user.username }})</a>
-        {% else %}
-            <a href="/admin/login/?next=/" class="nav-btn staff-btn">🔐 Principal Login</a>
-        {% endif %}
+        <a href="/" class="brand">
+            <div class="brand-logo"><img src="{% static 'images/dps_logo.png' %}" alt="DPS"></div>
+            <div class="brand-text">
+                <strong>Diamond Public School</strong>
+                <small>Jalalpur, Siwan &bull; Est. 2012</small>
+            </div>
+        </a>
+
+                <div class="nav-links">
+            <button class="nav-btn active" onclick="filterCards('all', this)">All</button>
+            <button class="nav-btn" onclick="filterCards('homework', this)">Homework</button>
+            <button class="nav-btn" onclick="filterCards('updates', this)">Updates</button>
+            <button class="nav-btn" onclick="filterCards('exams', this)">Exams</button>
+            <button class="nav-btn" onclick="filterCards('vacations', this)">Vacations</button>
+            <button class="nav-btn" onclick="filterCards('routine', this)">Routine</button>
+            <a href="#admissions" class="nav-btn">Admissions &amp; Fees</a>
+            {% if user.is_authenticated and user.is_staff %}
+                <button class="btn-coral" onclick="openDrawer('homework')">+ Quick Post</button>
+                <form method="POST" action="/logout/" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-btn">Logout</button>
+                </form>
+            {% else %}
+                <a href="/login/" class="btn-coral">Principal Login</a>
+            {% endif %}
+        </div>
+
     </nav>
 
     {% if messages %}
@@ -125,27 +149,117 @@
         {% endfor %}
     {% endif %}
 
-    <!-- Main Cards Grid -->
+    <section class="hero">
+        <div>
+            <h1>Education that inspires from the very first day</h1>
+            <p class="lead">Diamond Public School, Jalalpur — nurturing young minds from Nursery to Class 8 with CBSE-pattern academics, spoken English, and strong moral values.</p>
+            <a href="#portal" class="btn-coral" style="padding: 13px 26px; font-size: 0.95rem;">Explore Daily Portal</a>
+
+            <div class="hero-badges">
+                <div class="mini-badge"><span class="mini-icon">🎓</span><span>CBSE Pattern<br>Nursery–Class 8</span></div>
+                <div class="mini-badge"><span class="mini-icon">🗣️</span><span>Spoken English<br>&amp; Confidence</span></div>
+                <div class="mini-badge"><span class="mini-icon">🏛️</span><span>Managed by<br>SEWCT (Est. 2012)</span></div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <img src="{% static 'images/dps_logo.png' %}" alt="Diamond Public School Crest" class="crest">
+            <strong style="font-size: 1.15rem; color: var(--sage-dark);">Diamond Public School, Jalalpur</strong>
+            <span style="font-size: 0.88rem; color: var(--muted);">Siswan Main Road, Hasanpura, Siwan</span>
+            <div class="floating-pill">🌿 100% Dedicated Care</div>
+        </div>
+    </section>
+
+    <section class="highlights">
+        <div class="hl-item">
+            <div class="hl-icon">📚</div>
+            <h4>Structured Curriculum</h4>
+            <p>Modern CBSE-aligned syllabus designed for conceptual clarity from Nursery to Class 8.</p>
+        </div>
+        <div class="hl-item">
+            <div class="hl-icon">👩‍🏫</div>
+            <h4>Experienced Faculty</h4>
+            <p>Dedicated educators providing individualized attention and mentorship to every child.</p>
+        </div>
+        <div class="hl-item">
+            <div class="hl-icon">⏰</div>
+            <h4>Morning Assembly</h4>
+            <p>Daily English prayers, GK quizzes, current affairs, and public speaking practice.</p>
+        </div>
+        <div class="hl-item">
+            <div class="hl-icon">🛡️</div>
+            <h4>Safe &amp; Nurturing</h4>
+            <p>Disciplined, welcoming campus environment focused on holistic character growth.</p>
+        </div>
+    </section>
+
+    <section class="sage-banner">
+        <div>
+            <h2>Leadership &amp; Mentorship</h2>
+            <p class="sub">Guided by experienced educators committed to academic excellence and discipline at Diamond Public School, Jalalpur.</p>
+            {% if user.is_authenticated and user.is_staff %}
+                <button class="btn-cream" onclick="openLeaderDrawer()">+ Edit Director / Principal</button>
+            {% else %}
+                <a href="tel:+919304091566" class="btn-cream" style="text-decoration:none; display:inline-block;">Admission Inquiry</a>
+            {% endif %}
+        </div>
+
+        <div class="leader-row">
+            {% for person in leadership %}
+                <div class="leader-circle">
+                    {% if person.photo %}<img src="{{ person.photo.url }}" alt="{{ person.name }}">{% endif %}
+                    <h3>{{ person.name }}</h3>
+                    <span>{{ person.qualification|default:"Leadership Team" }}</span>
+                    <strong>{{ person.role }}</strong>
+                    {% if user.is_authenticated and user.is_staff %}
+                        <form method="POST" style="margin-top:8px;" onsubmit="return confirm('Remove this profile?');">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="delete_leadership">
+                            <input type="hidden" name="item_id" value="{{ person.id }}">
+                            <button type="submit" class="del-btn">🗑️ Remove</button>
+                        </form>
+                    {% endif %}
+                </div>
+            {% empty %}
+                <div class="leader-circle">
+                    <img src="{% static 'images/dps_logo.png' %}" alt="Principal">
+                    <h3>Shams Tabrez</h3>
+                    <span>M.Sc. Biochemistry</span>
+                    <strong>Principal</strong>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <h2 class="section-title" id="portal">&bull; Campus Notice Board &amp; Homework &bull;</h2>
+
     <div class="container">
-        <!-- Daily Homework Card -->
         <div class="card" id="homework">
             <div class="card-header">
                 <h2>📚 Daily Homework</h2>
                 {% if user.is_authenticated and user.is_staff %}
-                    <button class="add-side-btn" onclick="openDrawer('homework')">+ Add Homework</button>
+                    <button class="plus-circle" title="Add Homework" onclick="openDrawer('homework')">+</button>
                 {% endif %}
             </div>
             {% for item in homeworks %}
                 <div class="notice-item">
                     <div class="notice-meta">
-                        {% if item.subject %}<span class="badge badge-gold">📖 {{ item.subject }}</span>{% endif %}
-                        {% if item.student_class %}<span class="badge">{{ item.student_class }}</span>{% endif %}
-                        <span class="badge">{{ item.created_at|date:"M d" }}</span>
+                        {% if item.subject %}<span class="pill pill-coral">{{ item.subject }}</span>{% endif %}
+                        {% if item.student_class %}<span class="pill">{{ item.student_class }}</span>{% endif %}
+                        <span class="pill">{{ item.created_at|date:"M d" }}</span>
+                        {% if user.is_authenticated and user.is_staff %}
+                            <form method="POST" style="margin-left:auto;" onsubmit="return confirm('Delete this homework?');">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="delete_notice">
+                                <input type="hidden" name="item_id" value="{{ item.id }}">
+                                <button type="submit" class="del-btn">🗑️ Delete</button>
+                            </form>
+                        {% endif %}
                     </div>
                     <strong>{{ item.title }}</strong>
-                    {% if item.description %}<p style="margin-top: 4px;">{{ item.description }}</p>{% endif %}
+                    {% if item.description %}<p style="font-size:0.9rem; margin-top:4px;">{{ item.description }}</p>{% endif %}
                     {% if item.attachment %}
-                        <a class="file-link" href="{{ item.attachment.url }}" target="_blank">📎 View / Download File (PDF/PNG)</a>
+                        <a href="{{ item.attachment.url }}" target="_blank" class="file-btn">📎 View File (PDF/PNG)</a>
                     {% endif %}
                 </div>
             {% empty %}
@@ -153,21 +267,30 @@
             {% endfor %}
         </div>
 
-        <!-- Latest Updates Card -->
         <div class="card" id="updates">
             <div class="card-header">
                 <h2>📢 Latest Updates</h2>
                 {% if user.is_authenticated and user.is_staff %}
-                    <button class="add-side-btn" onclick="openDrawer('update')">+ Add Update</button>
+                    <button class="plus-circle" title="Add Update" onclick="openDrawer('update')">+</button>
                 {% endif %}
             </div>
             {% for item in updates %}
                 <div class="notice-item">
-                    <div class="notice-meta"><span class="badge">{{ item.created_at|date:"M d, Y" }}</span></div>
+                    <div class="notice-meta">
+                        <span class="pill">{{ item.created_at|date:"M d, Y" }}</span>
+                        {% if user.is_authenticated and user.is_staff %}
+                            <form method="POST" style="margin-left:auto;" onsubmit="return confirm('Delete this update?');">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="delete_notice">
+                                <input type="hidden" name="item_id" value="{{ item.id }}">
+                                <button type="submit" class="del-btn">🗑️ Delete</button>
+                            </form>
+                        {% endif %}
+                    </div>
                     <strong>{{ item.title }}</strong>
-                    {% if item.description %}<p style="margin-top: 4px;">{{ item.description }}</p>{% endif %}
+                    {% if item.description %}<p style="font-size:0.9rem; margin-top:4px;">{{ item.description }}</p>{% endif %}
                     {% if item.attachment %}
-                        <a class="file-link" href="{{ item.attachment.url }}" target="_blank">📎 View Attachment</a>
+                        <a href="{{ item.attachment.url }}" target="_blank" class="file-btn">📎 View Attachment</a>
                     {% endif %}
                 </div>
             {% empty %}
@@ -175,117 +298,260 @@
             {% endfor %}
         </div>
 
-        <!-- Exam Information Card -->
+        <!-- Exam Schedule -->
         <div class="card" id="exams">
             <div class="card-header">
-                <h2>📝 Exam Information</h2>
+                <h2>📝 Exam Schedule</h2>
                 {% if user.is_authenticated and user.is_staff %}
-                    <button class="add-side-btn" onclick="openDrawer('exam')">+ Add Exam</button>
+                    <button class="plus-circle" title="Add Exam" onclick="openDrawer('exam')">+</button>
                 {% endif %}
             </div>
             {% for item in exams %}
                 <div class="notice-item">
                     <div class="notice-meta">
-                        {% if item.student_class %}<span class="badge">{{ item.student_class }}</span>{% endif %}
-                        <span class="badge">{{ item.created_at|date:"M d" }}</span>
+                        {% if item.student_class %}<span class="pill">{{ item.student_class }}</span>{% endif %}
+                        <span class="pill">{{ item.created_at|date:"M d" }}</span>
+                        {% if user.is_authenticated and user.is_staff %}
+                            <form method="POST" style="margin-left:auto;" onsubmit="return confirm('Delete this exam schedule?');">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="delete_notice">
+                                <input type="hidden" name="item_id" value="{{ item.id }}">
+                                <button type="submit" class="del-btn">🗑️ Delete</button>
+                            </form>
+                        {% endif %}
                     </div>
                     <strong>{{ item.title }}</strong>
-                    {% if item.description %}<p style="margin-top: 4px;">{{ item.description }}</p>{% endif %}
+                    {% if item.description %}<p style="font-size:0.9rem; margin-top:4px;">{{ item.description }}</p>{% endif %}
                     {% if item.attachment %}
-                        <a class="file-link" href="{{ item.attachment.url }}" target="_blank">📎 View Date Sheet</a>
+                        <a href="{{ item.attachment.url }}" target="_blank" class="file-btn">📎 View Date Sheet</a>
                     {% endif %}
                 </div>
             {% empty %}
-                <p style="color: var(--muted);">Exam schedules will be updated here soon.</p>
+                <p style="color: var(--muted);">Exam timetables will be updated soon.</p>
             {% endfor %}
         </div>
 
-        <!-- Vacation Notices Card -->
+        <!-- Vacation Notices -->
         <div class="card" id="vacations">
             <div class="card-header">
                 <h2>🗓️ Vacation Notices</h2>
                 {% if user.is_authenticated and user.is_staff %}
-                    <button class="add-side-btn" onclick="openDrawer('vacation')">+ Add Holiday</button>
+                    <button class="plus-circle" title="Add Holiday" onclick="openDrawer('vacation')">+</button>
                 {% endif %}
             </div>
             {% for item in vacations %}
                 <div class="notice-item">
-                    <div class="notice-meta"><span class="badge badge-gold">Holiday Notice</span></div>
+                    <div class="notice-meta">
+                        <span class="pill pill-coral">Holiday Circular</span>
+                        {% if user.is_authenticated and user.is_staff %}
+                            <form method="POST" style="margin-left:auto;" onsubmit="return confirm('Delete this holiday notice?');">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="delete_notice">
+                                <input type="hidden" name="item_id" value="{{ item.id }}">
+                                <button type="submit" class="del-btn">🗑️ Delete</button>
+                            </form>
+                        {% endif %}
+                    </div>
                     <strong>{{ item.title }}</strong>
-                    {% if item.description %}<p style="margin-top: 4px;">{{ item.description }}</p>{% endif %}
+                    {% if item.description %}<p style="font-size:0.9rem; margin-top:4px;">{{ item.description }}</p>{% endif %}
                 </div>
             {% empty %}
-                <p style="color: var(--muted);">No holiday circulars right now.</p>
+                <p style="color: var(--muted);">No holiday circulars at the moment.</p>
             {% endfor %}
         </div>
 
-        <!-- Morning Assembly & Routine Card -->
+        <!-- Morning Assembly & Routine -->
         <div class="card" id="routine">
             <div class="card-header">
                 <h2>⏰ Morning Assembly &amp; Routine</h2>
             </div>
-            <p><strong>Daily Assembly Order:</strong></p>
-            <ol style="margin: 8px 0 12px 20px;">
+            <ol style="padding-left: 20px; font-size: 0.92rem; color: var(--muted); margin-bottom: 12px;">
                 <li>English School Prayer &amp; National Pledge</li>
                 <li>Group Song &amp; Daily News (English / Hindi)</li>
                 <li>General Knowledge Quiz &amp; Principal Address</li>
                 <li>National Anthem</li>
             </ol>
-            <p><strong>Weekly Focus (Mon–Sat):</strong> English Thought, Hindi/Urdu Thought, GK Quiz, Current Affairs, English Speaking, and Saturday Drawing &amp; Speech.</p>
-        </div>
-
-        <!-- Campus & Contact Card -->
-        <div class="card" id="contact">
-            <div class="card-header">
-                <h2>📞 Campus &amp; Admission</h2>
-            </div>
-            <p style="margin-bottom: 8px;"><strong>Address:</strong> Siswan Main Road, Jalalpur, Hasanpura, Siwan, Bihar</p>
-            <p style="margin-bottom: 8px;"><strong>Affiliation:</strong> Bihar Govt. Registered (CBSE Pattern, Nursery–Class 8)</p>
-            <p style="margin-bottom: 14px;"><strong>Helpline:</strong> +91 9304091566 / +91 9155960064</p>
-            <a class="file-link" href="tel:+919304091566">📞 Call School Office</a>
+            <p style="font-size: 0.88rem; background: var(--cream); padding: 12px; border-radius: 12px;">
+                <strong>Mon–Sat Focus:</strong> English Thought, Hindi/Urdu Thought, GK Quiz, Current Affairs, English Speaking, and Saturday Drawing.
+            </p>
         </div>
     </div>
 
-    <!-- School Leadership Section -->
-    <section class="full-section">
-        <div class="section-head">
-            <h2>🎓 School Leadership</h2>
-            {% if user.is_authenticated and user.is_staff %}
-                <button class="add-side-btn" onclick="openLeaderDrawer()">+ Edit Director / Principal</button>
-            {% endif %}
-        </div>
-        <div class="leader-grid">
-            {% for person in leadership %}
-                <div class="leader-card">
-                    {% if person.photo %}<img src="{{ person.photo.url }}" alt="{{ person.name }}">{% endif %}
-                    <div style="margin-bottom: 6px;"><span class="badge badge-gold">{{ person.role }}</span></div>
-                    <h3 style="color: var(--navy);">{{ person.name }}</h3>
-                    {% if person.qualification %}<p style="font-size: 0.85rem; color: var(--muted);">{{ person.qualification }}</p>{% endif %}
-                    {% if person.message %}<p style="margin-top: 10px; font-style: italic;">"{{ person.message }}"</p>{% endif %}
+        <!-- Admissions & Fee Structure Section -->
+    <section id="admissions" style="max-width: 1180px; margin: 0 auto 48px; padding: 0 24px;">
+        <div style="background: var(--white); border-radius: 26px; padding: 32px; border: 1px solid var(--cream-dark); box-shadow: 0 6px 24px rgba(30,38,32,0.04);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--cream-dark);">
+                <div>
+                    <span class="pill pill-coral" style="margin-bottom: 8px; display: inline-block;">Admissions Open 2026–27</span>
+                    <h2 style="font-size: 1.65rem; font-weight: 800; color: var(--ink);">Admissions &amp; Fee Structure</h2>
+                    <p style="color: var(--muted); font-size: 0.92rem;">Affordable, transparent CBSE-pattern education from Nursery to Class 8 with zero hidden charges.</p>
                 </div>
-            {% empty %}
-                <div class="leader-card">
-                    <span class="badge badge-gold">Principal</span>
-                    <h3 style="color: var(--navy); margin-top: 8px;">Shams Tabrez</h3>
-                    <p style="font-size: 0.85rem; color: var(--muted);">M.Sc. Biochemistry &bull; Log in as Principal to upload Director &amp; Principal photos.</p>
+                {% if user.is_authenticated and user.is_staff %}
+                    <button class="btn-coral" onclick="openFeeDrawer()">+ Add Fee Tier</button>
+                {% else %}
+                    <a href="tel:+919304091566" class="btn-coral">📞 Call for Admission</a>
+                {% endif %}
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; align-items: start;">
+                <!-- Fee Cards -->
+                <div>
+                    <h3 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 12px; color: var(--sage-dark);">💰 Monthly &amp; Admission Fees</h3>
+                                       {% for fee in fees %}
+                        <div class="notice-item" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+                            <div style="width: 100%;">
+                                <strong style="font-size: 1.05rem; color: var(--ink);">{{ fee.class_group }}</strong>
+                                <div style="margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap;">
+                                    <span class="pill pill-coral">Tuition: {{ fee.tuition_fee }}</span>
+                                    
+                                    {% if fee.is_free_admission %}
+                                        <span class="pill" style="background: #dcfce7; color: #166534;">🎉 Free Admission</span>
+                                    {% elif fee.admission_fee %}
+                                        <span class="pill">Admission: {{ fee.admission_fee }}</span>
+                                    {% endif %}
+
+                                    {% if fee.registration_fee %}
+                                        <span class="pill">Registration: {{ fee.registration_fee }}</span>
+                                    {% endif %}
+
+                                    {% if fee.transport_fee %}
+                                        <span class="pill">🚌 Transport: {{ fee.transport_fee }}</span>
+                                    {% endif %}
+
+                                    {% if fee.extra_charge_name and fee.extra_charge_amount %}
+                                        <span class="pill" style="background: #fef3c7; color: #92400e;">{{ fee.extra_charge_name }}: {{ fee.extra_charge_amount }}</span>
+                                    {% endif %}
+                                </div>
+                                {% if fee.notes %}<p style="font-size: 0.84rem; color: var(--muted); margin-top: 6px;">{{ fee.notes }}</p>{% endif %}
+                            </div>
+                            {% if user.is_authenticated and user.is_staff %}
+                                <form method="POST" onsubmit="return confirm('Delete this class fee?');">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="delete_fee">
+                                    <input type="hidden" name="item_id" value="{{ fee.id }}">
+                                    <button type="submit" class="del-btn">🗑️</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    {% empty %}
+
+                        <div class="notice-item">
+                            <strong>Nursery to Class 8 (CBSE Pattern)</strong>
+                            <div style="margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap;">
+                                <span class="pill pill-coral">Starting at ₹500 / month</span>
+                                <span class="pill">Zero Hidden Charges</span>
+                            </div>
+                            <p style="font-size: 0.86rem; color: var(--muted); margin-top: 6px;">Contact the school office for class-wise fee details and sibling concessions.</p>
+                        </div>
+                    {% endfor %}
                 </div>
-            {% endfor %}
+
+                <!-- Admission Process & Required Documents -->
+                <div style="background: var(--sage-light); padding: 22px; border-radius: 20px;">
+                    <h3 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 10px; color: var(--sage-dark);">📋 Admission Guidelines</h3>
+                    <ul style="padding-left: 18px; font-size: 0.88rem; color: var(--ink); line-height: 1.75; margin-bottom: 14px;">
+                        <li><strong>Classes Offered:</strong> Nursery to Class 8</li>
+                        <li><strong>Documents Needed:</strong> Birth Certificate, Aadhaar Card copy, 2 Passport Photos, &amp; Previous School TC (for Class 1+)</li>
+                        <li><strong>Campus Timing:</strong> Mon–Sat Morning Session</li>
+                    </ul>
+                    <div style="background: white; padding: 12px 14px; border-radius: 14px; font-size: 0.85rem;">
+                        <strong>Admission Helplines:</strong><br>
+                        <a href="tel:+919304091566" style="color: var(--coral); font-weight: 700; text-decoration: none;">+91 9304091566</a> &bull;
+                        <a href="tel:+919155960064" style="color: var(--coral); font-weight: 700; text-decoration: none;">+91 9155960064</a>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
+        <!-- Slide-Out Drawer 4: Add Fee Tier -->
+       <!-- Slide-Out Drawer 4: Class-Wise Fee Structure -->
+    <div class="modal-overlay" id="feeModal">
+        <div class="drawer">
+            <div class="drawer-header">
+                <h3 style="font-weight: 800;">💰 Add Class Fee Structure</h3>
+                <button class="close-btn" onclick="closeModals()">&times;</button>
+            </div>
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="add_fee">
+
+                <div class="form-group">
+                    <label>Class / Class Group *</label>
+                    <input type="text" name="class_group" required placeholder="e.g., Nursery, LKG–UKG, Class 1, Class 5">
+                </div>
+
+                <div class="form-group">
+                    <label>Monthly Tuition Fee *</label>
+                    <input type="text" name="tuition_fee" required placeholder="e.g., ₹500 / month">
+                </div>
+
+                <div class="form-group" style="background: #e4e9e2; padding: 10px 14px; border-radius: 12px;">
+                    <label style="display: flex; align-items: center; gap: 8px; margin: 0; cursor: pointer;">
+                        <input type="checkbox" name="is_free_admission" id="freeAdmCheck" style="width: auto;" onchange="toggleAdmissionInput(this.checked)">
+                        <span>🎉 Free Admission Offer (No Admission Fee)</span>
+                    </label>
+                </div>
+
+                <div class="form-group" id="admissionFeeGroup">
+                    <label>Admission Fee (If not free)</label>
+                    <input type="text" name="admission_fee" id="admissionFeeInput" placeholder="e.g., ₹1,000 (One-time)">
+                </div>
+
+                <div class="form-group">
+                    <label>Registration Fee (Optional)</label>
+                    <input type="text" name="registration_fee" placeholder="e.g., ₹200">
+                </div>
+
+                <div class="form-group">
+                    <label>Transport Fee (Optional)</label>
+                    <input type="text" name="transport_fee" placeholder="e.g., ₹400 / month (Based on distance)">
+                </div>
+
+                <div style="background: #ede9df; padding: 12px; border-radius: 14px; margin-bottom: 15px;">
+                    <label style="font-size: 0.82rem; color: var(--sage-dark); margin-bottom: 8px; display: block;">➕ Extra / Custom Charge (Optional)</label>
+                    <div class="form-group" style="margin-bottom: 10px;">
+                        <input type="text" name="extra_charge_name" placeholder="Charge Name (e.g., Exam Fee, Diary & ID, Lab)">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <input type="text" name="extra_charge_amount" placeholder="Charge Amount (e.g., ₹300)">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Additional Notes (Optional)</label>
+                    <input type="text" name="notes" placeholder="e.g., 50% sibling discount available">
+                </div>
+
+                <button type="submit" class="submit-btn">Publish Class Fee</button>
+            </form>
+        </div>
+    </div>
+
+
     <!-- School Tour Gallery Section -->
-    <section class="full-section">
-        <div class="section-head">
-            <h2>📸 School Tour &amp; Campus Gallery</h2>
+    <section class="gallery-wrap">
+        <div class="gallery-head">
+            <h2 style="font-size: 1.55rem; font-weight: 800;">📸 School Tour &amp; Campus Gallery</h2>
             {% if user.is_authenticated and user.is_staff %}
-                <button class="add-side-btn" onclick="openGalleryDrawer()">+ Upload Tour Photo</button>
+                <button class="btn-coral" onclick="openGalleryDrawer()">+ Upload Tour Photo</button>
             {% endif %}
         </div>
         <div class="gallery-grid">
             {% for pic in gallery %}
                 <div class="gallery-card">
                     <img src="{{ pic.image.url }}" alt="{{ pic.title }}">
-                    <p>{{ pic.title }}</p>
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px;">
+                        <p style="padding:0;">{{ pic.title }}</p>
+                        {% if user.is_authenticated and user.is_staff %}
+                            <form method="POST" onsubmit="return confirm('Remove this photo?');">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="delete_gallery">
+                                <input type="hidden" name="item_id" value="{{ pic.id }}">
+                                <button type="submit" class="del-btn">🗑️</button>
+                            </form>
+                        {% endif %}
+                    </div>
                 </div>
             {% empty %}
                 <p style="color: var(--muted);">No tour photos uploaded yet.</p>
@@ -293,45 +559,52 @@
         </div>
     </section>
 
-    <!-- Slide-Out Drawer 1: Add Homework / Notice / Exam / Vacation -->
+    <!-- Slide-Out Drawer 1: Smart Dynamic Form -->
     <div class="modal-overlay" id="noticeModal">
         <div class="drawer">
             <div class="drawer-header">
-                <h3 id="drawerTitle" style="color: var(--navy);">+ Add Homework</h3>
+                <h3 id="drawerTitle" style="font-weight: 800;">+ Add Homework</h3>
                 <button class="close-btn" onclick="closeModals()">&times;</button>
             </div>
             <form method="POST" enctype="multipart/form-data">
                 {% csrf_token %}
                 <input type="hidden" name="action" value="add_notice">
+                
                 <div class="form-group">
                     <label>Section / Category</label>
-                    <select name="category" id="categorySelect">
+                    <select name="category" id="categorySelect" onchange="updateFormFields(this.value)">
                         <option value="homework">📚 Daily Homework</option>
                         <option value="update">📢 School Update</option>
                         <option value="exam">📝 Exam Schedule</option>
                         <option value="vacation">🗓️ Vacation Notice</option>
                     </select>
                 </div>
-                <div class="form-group">
-                    <label>Subject Name (for Homework)</label>
-                    <input type="text" name="subject" placeholder="e.g., Mathematics, Science, English">
+
+                <div class="form-group" id="subjectGroup">
+                    <label>Subject Name *</label>
+                    <input type="text" name="subject" id="subjectInput" placeholder="e.g., Mathematics, Science, English">
                 </div>
-                <div class="form-group">
+
+                <div class="form-group" id="classGroup">
                     <label>Class (Optional)</label>
                     <input type="text" name="student_class" placeholder="e.g., Class 5, Nursery to Class 8">
                 </div>
+
                 <div class="form-group">
                     <label>Title / Topic *</label>
-                    <input type="text" name="title" required placeholder="e.g., Chapter 4 Exercise or Holiday Notice">
+                    <input type="text" name="title" id="titleInput" required placeholder="e.g., Chapter 4 Exercise 4.2">
                 </div>
+
                 <div class="form-group">
-                    <label>Write Homework / Details (Optional if uploading file)</label>
-                    <textarea name="description" rows="4" placeholder="Type homework instructions here..."></textarea>
+                    <label id="descLabel">Write Homework Instructions (Optional if uploading file)</label>
+                    <textarea name="description" id="descInput" rows="4" placeholder="Type homework instructions here..."></textarea>
                 </div>
+
                 <div class="form-group">
                     <label>Attach File (PNG, JPG, or PDF)</label>
                     <input type="file" name="attachment" accept=".png,.jpg,.jpeg,.pdf">
                 </div>
+
                 <button type="submit" class="submit-btn">Publish Now</button>
             </form>
         </div>
@@ -341,7 +614,7 @@
     <div class="modal-overlay" id="galleryModal">
         <div class="drawer">
             <div class="drawer-header">
-                <h3 style="color: var(--navy);">📸 Upload School Tour Photo</h3>
+                <h3 style="font-weight: 800;">📸 Upload Tour Photo</h3>
                 <button class="close-btn" onclick="closeModals()">&times;</button>
             </div>
             <form method="POST" enctype="multipart/form-data">
@@ -355,16 +628,16 @@
                     <label>Select Image (PNG / JPG) *</label>
                     <input type="file" name="image" accept="image/*" required>
                 </div>
-                <button type="submit" class="submit-btn">Upload to Gallery</button>
+                <button type="submit" class="submit-btn">Upload Photo</button>
             </form>
         </div>
     </div>
 
-    <!-- Slide-Out Drawer 3: Edit Director / Principal Profile -->
+    <!-- Slide-Out Drawer 3: Edit Director / Principal -->
     <div class="modal-overlay" id="leaderModal">
         <div class="drawer">
             <div class="drawer-header">
-                <h3 style="color: var(--navy);">🎓 Update Leadership Profile</h3>
+                <h3 style="font-weight: 800;">🎓 Update Leadership Profile</h3>
                 <button class="close-btn" onclick="closeModals()">&times;</button>
             </div>
             <form method="POST" enctype="multipart/form-data">
@@ -398,42 +671,103 @@
         </div>
     </div>
 
+    <!-- Warm Editorial Footer -->
     <footer>
-        &copy; 2026 Diamond Public School, Jalalpur (UDISE: 10161700208) &bull; Managed by SEWCT
+        <div class="footer-grid">
+            <div>
+                <h3 style="margin-bottom: 10px;">We welcome you to visit!</h3>
+                <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 6px;">📍 Siswan Main Road, Jalalpur, Hasanpura, Siwan, Bihar</p>
+                <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 6px;">🕒 Mon – Sat: 08:00 AM – 02:00 PM</p>
+                <p style="font-size: 0.9rem; color: var(--muted);">📞 +91 9304091566 / +91 9155960064</p>
+            </div>
+            <div>
+                <h3 style="margin-bottom: 10px;">School Credentials</h3>
+                <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 6px;">UDISE Code: <strong>10161700208</strong></p>
+                <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 14px;">Trust Reg: <strong>21812452021929205508</strong></p>
+                <a href="tel:+919304091566" class="btn-coral">Call School Office</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Diamond Public School, Jalalpur &bull; Managed by Shiksha Educational Welfare &amp; Charitable Trust (SEWCT)
+        </div>
     </footer>
 
     <script>
+        
+        function openFeeDrawer() {
+             document.getElementById('feeModal').style.display = 'flex';
+        }
+
         function filterCards(id, btn) {
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             if (btn) btn.classList.add('active');
             document.querySelectorAll('.container .card').forEach(card => {
                 card.style.display = (id === 'all' || card.id === id) ? 'block' : 'none';
             });
+            const portal = document.getElementById('portal');
+            if (portal && id !== 'all') {
+                portal.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function updateFormFields(category) {
+            const titles = {
+                homework: '+ Add Homework',
+                update: '+ Add School Update',
+                exam: '+ Add Exam Schedule',
+                vacation: '+ Add Vacation Notice'
+            };
+            const titlePlaceholders = {
+                homework: 'e.g., Chapter 4 Exercise 4.2',
+                update: 'e.g., Parent-Teacher Meeting (PTM)',
+                exam: 'e.g., Half-Yearly Exam Timetable 2026',
+                vacation: 'e.g., Winter Vacation Circular'
+            };
+            const descLabels = {
+                homework: 'Write Homework Instructions (Optional if uploading file)',
+                update: 'Write Announcement / Update Details *',
+                exam: 'Write Exam Details / Instructions',
+                vacation: 'Write Holiday Dates & Reopening Details *'
+            };
+            const descPlaceholders = {
+                homework: 'Type homework questions or instructions here...',
+                update: 'Type the school update or announcement here...',
+                exam: 'Type exam dates, timings, or syllabus notes here...',
+                vacation: 'e.g., School will remain closed from Dec 25 to Jan 5...'
+            };
+
+            document.getElementById('drawerTitle').innerText = titles[category] || '+ Add Post';
+            document.getElementById('titleInput').placeholder = titlePlaceholders[category] || '';
+            document.getElementById('descLabel').innerText = descLabels[category] || 'Details';
+            document.getElementById('descInput').placeholder = descPlaceholders[category] || '';
+
+            document.getElementById('subjectGroup').style.display = (category === 'homework') ? 'block' : 'none';
+            document.getElementById('classGroup').style.display = (category === 'homework' || category === 'exam') ? 'block' : 'none';
         }
 
         function openDrawer(category) {
             document.getElementById('categorySelect').value = category;
-            const titles = {
-                homework: '+ Add Homework',
-                update: '+ Add Update',
-                exam: '+ Add Exam Schedule',
-                vacation: '+ Add Vacation Notice'
-            };
-            document.getElementById('drawerTitle').innerText = titles[category] || '+ Add Post';
+            updateFormFields(category);
             document.getElementById('noticeModal').style.display = 'flex';
         }
 
-        function openGalleryDrawer() {
-            document.getElementById('galleryModal').style.display = 'flex';
-        }
-
-        function openLeaderDrawer() {
-            document.getElementById('leaderModal').style.display = 'flex';
-        }
-
+        function openGalleryDrawer() { document.getElementById('galleryModal').style.display = 'flex'; }
+        function openLeaderDrawer() { document.getElementById('leaderModal').style.display = 'flex'; }
         function closeModals() {
             document.querySelectorAll('.modal-overlay').forEach(m => m.style.display = 'none');
         }
+
+        function toggleAdmissionInput(isFree) {
+    const group = document.getElementById('admissionFeeGroup');
+    const input = document.getElementById('admissionFeeInput');
+    if (isFree) {
+        group.style.display = 'none';
+        input.value = '';
+    } else {
+        group.style.display = 'block';
+    }
+}
+
     </script>
 
 </body>
