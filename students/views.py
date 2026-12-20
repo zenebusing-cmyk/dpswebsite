@@ -49,14 +49,21 @@ def home(request):
                 return redirect('home')
 
             elif action == 'add_gallery':
-                if request.FILES.get('image'):
+                images = request.FILES.getlist('images')
+                album_name = request.POST.get('album', '').strip() or 'Campus & Events'
+                base_title = request.POST.get('title', '').strip() or album_name
+
+            if images:
+                for idx, img in enumerate(images, start=1):
+                    photo_title = f"{base_title} #{idx}" if len(images) > 1 else base_title
                     TourPhoto.objects.create(
-                        album=request.POST.get('album', 'Campus & Events'),
-                        title=request.POST.get('title', 'School Tour'),
-                        image=request.FILES.get('image')
+                        album=album_name,
+                        title=photo_title,
+                        image=img
                     )
-                    messages.success(request, "Tour photo uploaded!")
+                messages.success(request, f"{len(images)} photo(s) uploaded to '{album_name}'!")
                 return redirect('home')
+
 
             elif action == 'delete_gallery':
                 pic = get_object_or_404(TourPhoto, id=request.POST.get('item_id'))
@@ -146,6 +153,7 @@ def home(request):
         'vacations': Notice.objects.filter(category='vacation').order_by('-created_at'),
         'leadership': Leadership.objects.all(),
         'gallery': TourPhoto.objects.all().order_by('-uploaded_at'),
+        'albums': TourPhoto.objects.values_list('album', flat=True).distinct(),
         'fees': FeeStructure.objects.all(),
         'staff_members': StaffMember.objects.all(),
         'routine': SchoolRoutine.objects.get_or_create(id=1)[0],

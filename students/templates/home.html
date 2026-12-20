@@ -363,8 +363,28 @@
                     <button class="plus-circle" title="Add Homework" onclick="openDrawer('homework')">+</button>
                 {% endif %}
             </div>
+
+            <!-- Class Filter Bar -->
+            <div style="margin-bottom: 14px; display: flex; align-items: center; gap: 8px;">
+                <label for="homeworkClassFilter" style="font-size: 0.82rem; font-weight: 700; color: var(--muted); white-space: nowrap;">Filter by Class:</label>
+                <select id="homeworkClassFilter" onchange="filterHomeworkByClass(this.value)" style="width: 100%; padding: 8px 12px; border-radius: 12px; border: 1px solid #d5d0c5; background: var(--cream); font-family: inherit; font-size: 0.86rem; font-weight: 700; color: var(--ink); cursor: pointer;">
+                    <option value="all">All Classes</option>
+                    <option value="nursery">Nursery</option>
+                    <option value="lkg">LKG</option>
+                    <option value="ukg">UKG</option>
+                    <option value="1">Class 1</option>
+                    <option value="2">Class 2</option>
+                    <option value="3">Class 3</option>
+                    <option value="4">Class 4</option>
+                    <option value="5">Class 5</option>
+                    <option value="6">Class 6</option>
+                    <option value="7">Class 7</option>
+                    <option value="8">Class 8</option>
+                </select>
+            </div>
+
             {% for item in homeworks %}
-                <div class="notice-item">
+                <div class="notice-item homework-item" data-class="{{ item.student_class|lower }}">
                     <div class="notice-meta">
                         {% if item.subject %}<span class="pill pill-coral">{{ item.subject }}</span>{% endif %}
                         {% if item.student_class %}<span class="pill">{{ item.student_class }}</span>{% endif %}
@@ -387,7 +407,12 @@
             {% empty %}
                 <p style="color: var(--muted);">No homework uploaded yet.</p>
             {% endfor %}
+
+            <p id="noHomeworkMatch" style="display: none; color: var(--muted); font-size: 0.9rem; text-align: center; padding: 14px 0;">
+                No homework posted for this class yet.
+            </p>
         </div>
+
 
         <div class="card" id="updates">
             <div class="card-header">
@@ -701,20 +726,37 @@
     </div>
 
 
-    <!-- School Tour Gallery Section -->
-    <section class="gallery-wrap">
-        <div class="gallery-head">
-            <h2 style="font-size: 1.55rem; font-weight: 800;">📸 School Tour &amp; Campus Gallery</h2>
+        <!-- School Tour & Event Albums Section -->
+    <section class="gallery-wrap" id="gallery">
+        <div class="gallery-head" style="flex-wrap: wrap; gap: 12px;">
+            <div>
+                <h2 style="font-size: 1.55rem; font-weight: 800;">📸 School Albums &amp; Event Gallery</h2>
+                <p style="font-size: 0.88rem; color: var(--muted);">Click any photo to view full screen, or filter by event album below.</p>
+            </div>
             {% if user.is_authenticated and user.is_staff %}
-                <button class="btn-coral" onclick="openGalleryDrawer()">+ Upload Tour Photo</button>
+                <button class="btn-coral" onclick="openGalleryDrawer()">+ Upload Album Photos</button>
             {% endif %}
         </div>
+
+        <!-- Album Filter Tabs -->
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;">
+            <button class="nav-btn active album-tab" onclick="filterAlbum('all', this)" style="border: 1px solid var(--cream-dark);">All Photos</button>
+            {% for alb in albums %}
+                <button class="nav-btn album-tab" onclick="filterAlbum('{{ alb|escapejs }}', this)" style="border: 1px solid var(--cream-dark);">{{ alb }}</button>
+            {% endfor %}
+        </div>
+
         <div class="gallery-grid">
             {% for pic in gallery %}
-                <div class="gallery-card">
-                    <img src="{{ pic.image.url }}" alt="{{ pic.title }}">
+                <div class="gallery-card" data-album="{{ pic.album }}">
+                    <div style="position: relative; cursor: pointer;" onclick="openLightbox('{{ pic.image.url }}', '{{ pic.title|escapejs }}', '{{ pic.album|escapejs }}')">
+                        <img src="{{ pic.image.url }}" alt="{{ pic.title }}">
+                        <span class="pill" style="position: absolute; top: 10px; left: 10px; background: rgba(255,255,255,0.92); box-shadow: 0 2px 8px rgba(0,0,0,0.12);">
+                            {{ pic.album }}
+                        </span>
+                    </div>
                     <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px;">
-                        <p style="padding:0;">{{ pic.title }}</p>
+                        <p style="padding:0; cursor: pointer;" onclick="openLightbox('{{ pic.image.url }}', '{{ pic.title|escapejs }}', '{{ pic.album|escapejs }}')">{{ pic.title }}</p>
                         {% if user.is_authenticated and user.is_staff %}
                             <form method="POST" onsubmit="return confirm('Remove this photo?');">
                                 {% csrf_token %}
@@ -726,7 +768,7 @@
                     </div>
                 </div>
             {% empty %}
-                <p style="color: var(--muted);">No tour photos uploaded yet.</p>
+                <p style="color: var(--muted);">No event or tour photos uploaded yet.</p>
             {% endfor %}
         </div>
     </section>
@@ -757,10 +799,25 @@
                     <input type="text" name="subject" id="subjectInput" placeholder="e.g., Mathematics, Science, English">
                 </div>
 
-                <div class="form-group" id="classGroup">
+                                <div class="form-group" id="classGroup">
                     <label>Class (Optional)</label>
-                    <input type="text" name="student_class" placeholder="e.g., Class 5, Nursery to Class 8">
+                    <input type="text" name="student_class" list="classOptions" placeholder="e.g., Class 5, Nursery, All Classes">
+                    <datalist id="classOptions">
+                        <option value="All Classes">
+                        <option value="Nursery">
+                        <option value="LKG">
+                        <option value="UKG">
+                        <option value="Class 1">
+                        <option value="Class 2">
+                        <option value="Class 3">
+                        <option value="Class 4">
+                        <option value="Class 5">
+                        <option value="Class 6">
+                        <option value="Class 7">
+                        <option value="Class 8">
+                    </datalist>
                 </div>
+
 
                 <div class="form-group">
                     <label>Title / Topic *</label>
@@ -782,28 +839,66 @@
         </div>
     </div>
 
-    <!-- Slide-Out Drawer 2: Upload Tour Photo -->
+        <!-- Slide-Out Drawer 2: Upload Multiple Album Photos -->
     <div class="modal-overlay" id="galleryModal">
         <div class="drawer">
             <div class="drawer-header">
-                <h3 style="font-weight: 800;">📸 Upload Tour Photo</h3>
+                <h3 style="font-weight: 800;">📸 Upload Album Photos</h3>
                 <button class="close-btn" onclick="closeModals()">&times;</button>
             </div>
             <form method="POST" enctype="multipart/form-data">
                 {% csrf_token %}
                 <input type="hidden" name="action" value="add_gallery">
+
                 <div class="form-group">
-                    <label>Photo Caption / Tour Name *</label>
-                    <input type="text" name="title" required placeholder="e.g., Annual Science Tour 2026">
+                    <label>Select or Type Album Name *</label>
+                    <input type="text" name="album" list="albumSuggestions" required placeholder="e.g., School Tour, Annual Function">
+                    <datalist id="albumSuggestions">
+                        <option value="School Tour">
+                        <option value="Annual Function">
+                        <option value="Morning Assembly & Yoga">
+                        <option value="Sports & Activities">
+                        <option value="Independence & Republic Day">
+                        <option value="Campus & Classrooms">
+                    </datalist>
                 </div>
+
                 <div class="form-group">
-                    <label>Select Image (PNG / JPG) *</label>
-                    <input type="file" name="image" accept="image/*" required>
+                    <label>Caption / Event Title *</label>
+                    <input type="text" name="title" required placeholder="e.g., Patna Science Tour 2026">
                 </div>
-                <button type="submit" class="submit-btn">Upload Photo</button>
+
+                <div class="form-group">
+                    <label>Select Images (You can select 10–15 photos at once) *</label>
+                    <input type="file" name="images" accept=".png,.jpg,.jpeg,.webp" multiple required>
+                </div>
+
+                <button type="submit" class="submit-btn">Upload Selected Photos</button>
             </form>
         </div>
     </div>
+
+    <!-- Full-Screen Photo Lightbox Viewer -->
+    <div id="lightboxModal" onclick="if(event.target === this) closeLightbox()" style="display: none; position: fixed; inset: 0; background: rgba(15, 20, 17, 0.92); z-index: 200; align-items: center; justify-content: center; flex-direction: column; padding: 20px;">
+        <button onclick="closeLightbox()" title="Close Photo" style="position: absolute; top: 20px; right: 24px; width: 44px; height: 44px; border-radius: 50%; background: var(--coral); color: white; border: none; font-size: 1.6rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.4);">
+            &times;
+        </button>
+
+        <div style="position: relative; max-width: 92vw; max-height: 80vh; display: flex; align-items: center; justify-content: center;">
+            <button onclick="stepLightbox(-1)" title="Previous Photo" style="position: fixed; left: 18px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.18); color: white; border: none; font-size: 1.5rem; cursor: pointer;">&#8249;</button>
+            
+            <img id="lightboxImg" src="" alt="" style="max-width: 90vw; max-height: 78vh; border-radius: 14px; object-fit: contain; box-shadow: 0 12px 40px rgba(0,0,0,0.6);">
+            
+            <button onclick="stepLightbox(1)" title="Next Photo" style="position: fixed; right: 18px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.18); color: white; border: none; font-size: 1.5rem; cursor: pointer;">&#8250;</button>
+        </div>
+
+        <div style="margin-top: 14px; text-align: center; color: white;">
+            <span id="lightboxAlbum" class="pill pill-coral" style="margin-right: 8px;"></span>
+            <strong id="lightboxCaption" style="font-size: 1rem;"></strong>
+        </div>
+    </div>
+
+
 
     <!-- Slide-Out Drawer 3: Edit Director / Principal -->
     <div class="modal-overlay" id="leaderModal">
@@ -1080,6 +1175,91 @@
         }
 
         function openStaffDrawer() { document.getElementById('staffModal').style.display = 'flex'; }
+
+                function filterHomeworkByClass(selected) {
+            const items = document.querySelectorAll('#homework .homework-item');
+            let visibleCount = 0;
+
+            items.forEach(item => {
+                const itemClass = (item.getAttribute('data-class') || '').trim();
+                const isMatch =
+                    selected === 'all' ||
+                    itemClass.includes('all') ||
+                    (isNaN(selected)
+                        ? itemClass.includes(selected)
+                        : new RegExp('\\b' + selected + '(th|st|nd|rd)?\\b').test(itemClass));
+
+                if (isMatch) {
+                    item.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            const emptyMsg = document.getElementById('noHomeworkMatch');
+            if (emptyMsg) {
+                emptyMsg.style.display = (items.length > 0 && visibleCount === 0) ? 'block' : 'none';
+            }
+        }
+
+                let currentLightboxIndex = 0;
+
+        function filterAlbum(albumName, btn) {
+            document.querySelectorAll('.album-tab').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            document.querySelectorAll('.gallery-card').forEach(card => {
+                const cardAlbum = card.getAttribute('data-album') || '';
+                card.style.display = (albumName === 'all' || cardAlbum === albumName) ? 'block' : 'none';
+            });
+        }
+
+        function getVisiblePhotos() {
+            const visibleCards = Array.from(document.querySelectorAll('.gallery-card'))
+                .filter(card => card.style.display !== 'none');
+            return visibleCards.map(card => ({
+                src: card.querySelector('img').src,
+                title: card.querySelector('p').innerText,
+                album: card.getAttribute('data-album') || 'Gallery'
+            }));
+        }
+
+        function openLightbox(src, title, album) {
+            const photos = getVisiblePhotos();
+            currentLightboxIndex = photos.findIndex(p => p.src.endsWith(src) || p.title === title);
+            if (currentLightboxIndex < 0) currentLightboxIndex = 0;
+
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxCaption').innerText = title;
+            document.getElementById('lightboxAlbum').innerText = album;
+            document.getElementById('lightboxModal').style.display = 'flex';
+        }
+
+        function stepLightbox(direction) {
+            const photos = getVisiblePhotos();
+            if (!photos.length) return;
+            currentLightboxIndex = (currentLightboxIndex + direction + photos.length) % photos.length;
+            const current = photos[currentLightboxIndex];
+            document.getElementById('lightboxImg').src = current.src;
+            document.getElementById('lightboxCaption').innerText = current.title;
+            document.getElementById('lightboxAlbum').innerText = current.album;
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').style.display = 'none';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            const lb = document.getElementById('lightboxModal');
+            if (lb && lb.style.display === 'flex') {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowRight') stepLightbox(1);
+                if (e.key === 'ArrowLeft') stepLightbox(-1);
+            }
+        });
+
+
 
         function toggleAdmissionInput(isFree) {
     const group = document.getElementById('admissionFeeGroup');
