@@ -5,22 +5,85 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Diamond Public School, Jalalpur</title>
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        html { scroll-behavior: smooth; }
-        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; background: #f4f7f6; color: #333; }
-        .top-bar { background: #051e4a; color: #ffd700; text-align: center; padding: 6px 15px; font-size: 0.85rem; }
-        header { background: #0b3d91; color: white; padding: 20px; display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; }
-        .logo-box { width: 90px; height: 90px; border-radius: 50%; background: white; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        :root {
+            --navy: #0a2463;
+            --navy-dark: #06163d;
+            --gold: #eab308;
+            --gold-hover: #ca8a04;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+        /* Top Bar & Header */
+        .top-bar { background: var(--navy-dark); color: #fde047; text-align: center; padding: 8px 16px; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.3px; }
+        header { background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, #1e40af 100%); color: white; padding: 32px 20px; text-align: center; position: relative; }
+        .header-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; }
+        .logo-box { width: 96px; height: 96px; border-radius: 50%; background: white; padding: 4px; box-shadow: 0 8px 20px rgba(0,0,0,0.3); overflow: hidden; flex-shrink: 0; }
         .logo-box img { width: 100%; height: 100%; object-fit: contain; }
-        nav { background: #072a66; display: flex; justify-content: center; gap: 15px; padding: 12px; flex-wrap: wrap; }
-        nav a, .btn { background: #1453b8; color: white; text-decoration: none; padding: 8px 16px; border-radius: 5px; font-weight: 600; border: none; cursor: pointer; display: inline-block; }
-        nav a:hover, .btn:hover { background: #ffd700; color: #051e4a; }
-        .container { max-width: 1050px; margin: 25px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); border-top: 4px solid #0b3d91; }
-        .card h2 { margin-top: 0; color: #0b3d91; }
-        .notice-item { border-bottom: 1px solid #eee; padding: 10px 0; }
-        .badge { background: #e8f0fe; color: #0b3d91; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; }
-        footer { background: #0b3d91; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+        .school-title h1 { font-size: 2.1rem; font-weight: 800; letter-spacing: -0.5px; }
+        .school-title p { color: #cbd5e1; font-size: 0.98rem; margin-top: 4px; }
+
+        /* Sticky Navigation */
+        nav { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 50; box-shadow: 0 4px 12px rgba(0,0,0,0.06); padding: 12px 16px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .nav-btn { background: #e2e8f0; color: var(--navy-dark); border: none; padding: 9px 16px; border-radius: 999px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+        .nav-btn:hover, .nav-btn.active { background: var(--navy); color: white; transform: translateY(-1px); }
+        .nav-btn.staff-btn { background: var(--gold); color: var(--navy-dark); font-weight: 700; }
+        .nav-btn.staff-btn:hover { background: var(--gold-hover); color: white; }
+
+        /* Alert Toast */
+        .toast { max-width: 1100px; margin: 16px auto 0; background: #dcfce7; color: #166534; padding: 12px 20px; border-radius: 10px; border-left: 5px solid #16a34a; font-weight: 600; }
+
+        /* Main Layout */
+        .container { max-width: 1150px; margin: 28px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 24px; }
+        .card { background: var(--card); padding: 24px; border-radius: 16px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); border: 1px solid #e2e8f0; transition: transform 0.2s; }
+        .card:hover { transform: translateY(-2px); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f1f5f9; padding-bottom: 12px; margin-bottom: 16px; gap: 10px; }
+        .card-header h2 { font-size: 1.25rem; color: var(--navy); font-weight: 700; }
+
+        /* Action Side Buttons inside Cards */
+        .add-side-btn { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+        .add-side-btn:hover { background: #1d4ed8; color: white; }
+
+        /* Notice Items */
+        .notice-item { padding: 14px; background: #f8fafc; border-radius: 10px; margin-bottom: 12px; border-left: 4px solid var(--navy); }
+        .notice-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+        .badge { background: #dbeafe; color: #1e40af; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+        .badge-gold { background: #fef9c3; color: #854d0e; }
+        .file-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; background: var(--navy); color: white; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; font-weight: 600; }
+        .file-link:hover { background: #1e40af; }
+
+        /* Leadership & Gallery Full-Width Sections */
+        .full-section { max-width: 1150px; margin: 36px auto; padding: 0 20px; }
+        .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+        .section-head h2 { font-size: 1.5rem; color: var(--navy); }
+        .leader-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .leader-card { background: white; padding: 24px; border-radius: 16px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 4px solid var(--gold); }
+        .leader-card img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--navy); margin-bottom: 12px; }
+
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+        .gallery-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+        .gallery-card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+        .gallery-card p { padding: 10px 14px; font-weight: 600; font-size: 0.9rem; }
+
+        /* Slide-Out Drawer Modal for Principal */
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); z-index: 100; justify-content: flex-end; }
+        .drawer { background: white; width: 100%; max-width: 440px; height: 100%; padding: 28px; overflow-y: auto; box-shadow: -10px 0 30px rgba(0,0,0,0.2); animation: slideIn 0.25s ease; }
+        @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+        .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #f1f5f9; padding-bottom: 12px; }
+        .close-btn { background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 6px; color: var(--navy-dark); }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 0.95rem; }
+        .submit-btn { width: 100%; background: var(--navy); color: white; border: none; padding: 12px; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; }
+        .submit-btn:hover { background: #1e40af; }
+
+        footer { background: var(--navy-dark); color: #cbd5e1; text-align: center; padding: 28px 20px; margin-top: 50px; font-size: 0.9rem; }
     </style>
 </head>
 <body>
@@ -30,98 +93,348 @@
     </div>
 
     <header>
-        <div class="logo-box">
-            <img src="{% static 'images/dps_logo.png' %}" alt="DPS Logo">
-        </div>
-        <div>
-            <h1 style="margin:0;">Diamond Public School, Jalalpur</h1>
-            <p style="margin:5px 0 0;">Siswan Main Road, Hasanpura, Siwan, Bihar &bull; Est. 2012</p>
+        <div class="header-inner">
+            <div class="logo-box">
+                <img src="{% static 'images/dps_logo.png' %}" alt="Diamond Public School Logo">
+            </div>
+            <div class="school-title" style="text-align: left;">
+                <h1>Diamond Public School, Jalalpur</h1>
+                <p>Siswan Main Road, Hasanpura, Siwan, Bihar &bull; Managed by SEWCT (Est. 2012)</p>
+            </div>
         </div>
     </header>
 
     <nav>
-        <a href="#updates">📢 Updates</a>
-        <a href="#homework">📚 Homework</a>
-        <a href="#exams">📝 Exams</a>
-        <a href="#vacations">🗓️ Vacations</a>
-        <a href="#routine">⏰ Daily Routine</a>
-        <a href="#contact">📞 Contact</a>
-        <a href="/admin/" style="background:#d97706;">🔐 Admin Panel</a>
+        <button class="nav-btn active" onclick="filterCards('all', this)">🏫 All</button>
+        <button class="nav-btn" onclick="filterCards('homework', this)">📚 Homework</button>
+        <button class="nav-btn" onclick="filterCards('updates', this)">📢 Updates</button>
+        <button class="nav-btn" onclick="filterCards('exams', this)">📝 Exams</button>
+        <button class="nav-btn" onclick="filterCards('vacations', this)">🗓️ Vacations</button>
+        <button class="nav-btn" onclick="filterCards('routine', this)">⏰ Routine</button>
+        {% if user.is_authenticated and user.is_staff %}
+            <button class="nav-btn staff-btn" onclick="openDrawer('homework')">+ Quick Post</button>
+            <a href="/admin/logout/" class="nav-btn">Logout ({{ user.username }})</a>
+        {% else %}
+            <a href="/admin/login/?next=/" class="nav-btn staff-btn">🔐 Principal Login</a>
+        {% endif %}
     </nav>
 
-    <div class="container">
-        <div class="card" id="updates">
-            <h2>📢 Latest Updates</h2>
-            {% for item in updates %}
-                <div class="notice-item">
-                    <strong>{{ item.title }}</strong> <span class="badge">{{ item.created_at|date:"M d" }}</span>
-                    <p>{{ item.description }}</p>
-                </div>
-            {% empty %}
-                <p>No new updates posted yet. Click Admin Panel to add one.</p>
-            {% endfor %}
-        </div>
+    {% if messages %}
+        {% for message in messages %}
+            <div class="toast">✅ {{ message }}</div>
+        {% endfor %}
+    {% endif %}
 
+    <!-- Main Cards Grid -->
+    <div class="container">
+        <!-- Daily Homework Card -->
         <div class="card" id="homework">
-            <h2>📚 Daily Homework</h2>
+            <div class="card-header">
+                <h2>📚 Daily Homework</h2>
+                {% if user.is_authenticated and user.is_staff %}
+                    <button class="add-side-btn" onclick="openDrawer('homework')">+ Add Homework</button>
+                {% endif %}
+            </div>
             {% for item in homeworks %}
                 <div class="notice-item">
-                    <strong>{{ item.title }}</strong> {% if item.student_class %}<span class="badge">{{ item.student_class }}</span>{% endif %}
-                    <p>{{ item.description }}</p>
+                    <div class="notice-meta">
+                        {% if item.subject %}<span class="badge badge-gold">📖 {{ item.subject }}</span>{% endif %}
+                        {% if item.student_class %}<span class="badge">{{ item.student_class }}</span>{% endif %}
+                        <span class="badge">{{ item.created_at|date:"M d" }}</span>
+                    </div>
+                    <strong>{{ item.title }}</strong>
+                    {% if item.description %}<p style="margin-top: 4px;">{{ item.description }}</p>{% endif %}
+                    {% if item.attachment %}
+                        <a class="file-link" href="{{ item.attachment.url }}" target="_blank">📎 View / Download File (PDF/PNG)</a>
+                    {% endif %}
                 </div>
             {% empty %}
-                <p>No homework uploaded today.</p>
+                <p style="color: var(--muted);">No homework uploaded yet.</p>
             {% endfor %}
         </div>
 
+        <!-- Latest Updates Card -->
+        <div class="card" id="updates">
+            <div class="card-header">
+                <h2>📢 Latest Updates</h2>
+                {% if user.is_authenticated and user.is_staff %}
+                    <button class="add-side-btn" onclick="openDrawer('update')">+ Add Update</button>
+                {% endif %}
+            </div>
+            {% for item in updates %}
+                <div class="notice-item">
+                    <div class="notice-meta"><span class="badge">{{ item.created_at|date:"M d, Y" }}</span></div>
+                    <strong>{{ item.title }}</strong>
+                    {% if item.description %}<p style="margin-top: 4px;">{{ item.description }}</p>{% endif %}
+                    {% if item.attachment %}
+                        <a class="file-link" href="{{ item.attachment.url }}" target="_blank">📎 View Attachment</a>
+                    {% endif %}
+                </div>
+            {% empty %}
+                <p style="color: var(--muted);">No announcements posted yet.</p>
+            {% endfor %}
+        </div>
+
+        <!-- Exam Information Card -->
         <div class="card" id="exams">
-            <h2>📝 Exam Information</h2>
+            <div class="card-header">
+                <h2>📝 Exam Information</h2>
+                {% if user.is_authenticated and user.is_staff %}
+                    <button class="add-side-btn" onclick="openDrawer('exam')">+ Add Exam</button>
+                {% endif %}
+            </div>
             {% for item in exams %}
                 <div class="notice-item">
-                    <strong>{{ item.title }}</strong> {% if item.student_class %}<span class="badge">{{ item.student_class }}</span>{% endif %}
-                    <p>{{ item.description }}</p>
+                    <div class="notice-meta">
+                        {% if item.student_class %}<span class="badge">{{ item.student_class }}</span>{% endif %}
+                        <span class="badge">{{ item.created_at|date:"M d" }}</span>
+                    </div>
+                    <strong>{{ item.title }}</strong>
+                    {% if item.description %}<p style="margin-top: 4px;">{{ item.description }}</p>{% endif %}
+                    {% if item.attachment %}
+                        <a class="file-link" href="{{ item.attachment.url }}" target="_blank">📎 View Date Sheet</a>
+                    {% endif %}
                 </div>
             {% empty %}
-                <p>Exam timetables will be updated here soon.</p>
+                <p style="color: var(--muted);">Exam schedules will be updated here soon.</p>
             {% endfor %}
         </div>
 
+        <!-- Vacation Notices Card -->
         <div class="card" id="vacations">
-            <h2>🗓️ Vacation Notices</h2>
+            <div class="card-header">
+                <h2>🗓️ Vacation Notices</h2>
+                {% if user.is_authenticated and user.is_staff %}
+                    <button class="add-side-btn" onclick="openDrawer('vacation')">+ Add Holiday</button>
+                {% endif %}
+            </div>
             {% for item in vacations %}
                 <div class="notice-item">
+                    <div class="notice-meta"><span class="badge badge-gold">Holiday Notice</span></div>
                     <strong>{{ item.title }}</strong>
-                    <p>{{ item.description }}</p>
+                    {% if item.description %}<p style="margin-top: 4px;">{{ item.description }}</p>{% endif %}
                 </div>
             {% empty %}
-                <p>No holiday circulars at the moment.</p>
+                <p style="color: var(--muted);">No holiday circulars right now.</p>
             {% endfor %}
         </div>
 
+        <!-- Morning Assembly & Routine Card -->
         <div class="card" id="routine">
-            <h2>⏰ Morning Assembly & Routine</h2>
-            <p><strong>Assembly Order:</strong></p>
-            <ol>
-                <li>English Prayer &amp; National Pledge</li>
-                <li>Group Song &amp; Daily News (English/Hindi)</li>
-                <li>Daily General Knowledge Quiz</li>
+            <div class="card-header">
+                <h2>⏰ Morning Assembly &amp; Routine</h2>
+            </div>
+            <p><strong>Daily Assembly Order:</strong></p>
+            <ol style="margin: 8px 0 12px 20px;">
+                <li>English School Prayer &amp; National Pledge</li>
+                <li>Group Song &amp; Daily News (English / Hindi)</li>
+                <li>General Knowledge Quiz &amp; Principal Address</li>
                 <li>National Anthem</li>
             </ol>
-            <p><strong>Weekly Focus (Mon–Sat):</strong> English Thought, Hindi/Urdu Thought, GK Quiz, Current Affairs, English Speaking, and Saturday Drawing &amp; Principal Speech.</p>
+            <p><strong>Weekly Focus (Mon–Sat):</strong> English Thought, Hindi/Urdu Thought, GK Quiz, Current Affairs, English Speaking, and Saturday Drawing &amp; Speech.</p>
         </div>
 
+        <!-- Campus & Contact Card -->
         <div class="card" id="contact">
-            <h2>📞 School &amp; Trust Details</h2>
-            <p><strong>Campus:</strong> Siswan Main Road, Jalalpur, Hasanpura, Siwan, Bihar</p>
-            <p><strong>Managed By:</strong> SEWCT (Bihar Govt. Affiliated, CBSE Pattern)</p>
-            <p><strong>Principal:</strong> Shams Tabrez (M.Sc. Biochemistry)</p>
-            <a href="tel:+919304091566" class="btn">Call +91 9304091566</a>
+            <div class="card-header">
+                <h2>📞 Campus &amp; Admission</h2>
+            </div>
+            <p style="margin-bottom: 8px;"><strong>Address:</strong> Siswan Main Road, Jalalpur, Hasanpura, Siwan, Bihar</p>
+            <p style="margin-bottom: 8px;"><strong>Affiliation:</strong> Bihar Govt. Registered (CBSE Pattern, Nursery–Class 8)</p>
+            <p style="margin-bottom: 14px;"><strong>Helpline:</strong> +91 9304091566 / +91 9155960064</p>
+            <a class="file-link" href="tel:+919304091566">📞 Call School Office</a>
+        </div>
+    </div>
+
+    <!-- School Leadership Section -->
+    <section class="full-section">
+        <div class="section-head">
+            <h2>🎓 School Leadership</h2>
+            {% if user.is_authenticated and user.is_staff %}
+                <button class="add-side-btn" onclick="openLeaderDrawer()">+ Edit Director / Principal</button>
+            {% endif %}
+        </div>
+        <div class="leader-grid">
+            {% for person in leadership %}
+                <div class="leader-card">
+                    {% if person.photo %}<img src="{{ person.photo.url }}" alt="{{ person.name }}">{% endif %}
+                    <div style="margin-bottom: 6px;"><span class="badge badge-gold">{{ person.role }}</span></div>
+                    <h3 style="color: var(--navy);">{{ person.name }}</h3>
+                    {% if person.qualification %}<p style="font-size: 0.85rem; color: var(--muted);">{{ person.qualification }}</p>{% endif %}
+                    {% if person.message %}<p style="margin-top: 10px; font-style: italic;">"{{ person.message }}"</p>{% endif %}
+                </div>
+            {% empty %}
+                <div class="leader-card">
+                    <span class="badge badge-gold">Principal</span>
+                    <h3 style="color: var(--navy); margin-top: 8px;">Shams Tabrez</h3>
+                    <p style="font-size: 0.85rem; color: var(--muted);">M.Sc. Biochemistry &bull; Log in as Principal to upload Director &amp; Principal photos.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- School Tour Gallery Section -->
+    <section class="full-section">
+        <div class="section-head">
+            <h2>📸 School Tour &amp; Campus Gallery</h2>
+            {% if user.is_authenticated and user.is_staff %}
+                <button class="add-side-btn" onclick="openGalleryDrawer()">+ Upload Tour Photo</button>
+            {% endif %}
+        </div>
+        <div class="gallery-grid">
+            {% for pic in gallery %}
+                <div class="gallery-card">
+                    <img src="{{ pic.image.url }}" alt="{{ pic.title }}">
+                    <p>{{ pic.title }}</p>
+                </div>
+            {% empty %}
+                <p style="color: var(--muted);">No tour photos uploaded yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Slide-Out Drawer 1: Add Homework / Notice / Exam / Vacation -->
+    <div class="modal-overlay" id="noticeModal">
+        <div class="drawer">
+            <div class="drawer-header">
+                <h3 id="drawerTitle" style="color: var(--navy);">+ Add Homework</h3>
+                <button class="close-btn" onclick="closeModals()">&times;</button>
+            </div>
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="add_notice">
+                <div class="form-group">
+                    <label>Section / Category</label>
+                    <select name="category" id="categorySelect">
+                        <option value="homework">📚 Daily Homework</option>
+                        <option value="update">📢 School Update</option>
+                        <option value="exam">📝 Exam Schedule</option>
+                        <option value="vacation">🗓️ Vacation Notice</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Subject Name (for Homework)</label>
+                    <input type="text" name="subject" placeholder="e.g., Mathematics, Science, English">
+                </div>
+                <div class="form-group">
+                    <label>Class (Optional)</label>
+                    <input type="text" name="student_class" placeholder="e.g., Class 5, Nursery to Class 8">
+                </div>
+                <div class="form-group">
+                    <label>Title / Topic *</label>
+                    <input type="text" name="title" required placeholder="e.g., Chapter 4 Exercise or Holiday Notice">
+                </div>
+                <div class="form-group">
+                    <label>Write Homework / Details (Optional if uploading file)</label>
+                    <textarea name="description" rows="4" placeholder="Type homework instructions here..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Attach File (PNG, JPG, or PDF)</label>
+                    <input type="file" name="attachment" accept=".png,.jpg,.jpeg,.pdf">
+                </div>
+                <button type="submit" class="submit-btn">Publish Now</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Slide-Out Drawer 2: Upload Tour Photo -->
+    <div class="modal-overlay" id="galleryModal">
+        <div class="drawer">
+            <div class="drawer-header">
+                <h3 style="color: var(--navy);">📸 Upload School Tour Photo</h3>
+                <button class="close-btn" onclick="closeModals()">&times;</button>
+            </div>
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="add_gallery">
+                <div class="form-group">
+                    <label>Photo Caption / Tour Name *</label>
+                    <input type="text" name="title" required placeholder="e.g., Annual Science Tour 2026">
+                </div>
+                <div class="form-group">
+                    <label>Select Image (PNG / JPG) *</label>
+                    <input type="file" name="image" accept="image/*" required>
+                </div>
+                <button type="submit" class="submit-btn">Upload to Gallery</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Slide-Out Drawer 3: Edit Director / Principal Profile -->
+    <div class="modal-overlay" id="leaderModal">
+        <div class="drawer">
+            <div class="drawer-header">
+                <h3 style="color: var(--navy);">🎓 Update Leadership Profile</h3>
+                <button class="close-btn" onclick="closeModals()">&times;</button>
+            </div>
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="save_leadership">
+                <div class="form-group">
+                    <label>Role *</label>
+                    <select name="role">
+                        <option value="Director">Director</option>
+                        <option value="Principal">Principal</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" name="name" required placeholder="e.g., Shams Tabrez">
+                </div>
+                <div class="form-group">
+                    <label>Qualification</label>
+                    <input type="text" name="qualification" placeholder="e.g., M.Sc. Biochemistry">
+                </div>
+                <div class="form-group">
+                    <label>Photo *</label>
+                    <input type="file" name="photo" accept="image/*" required>
+                </div>
+                <div class="form-group">
+                    <label>Short Message</label>
+                    <textarea name="message" rows="3" placeholder="Message for students and parents..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Save Profile</button>
+            </form>
         </div>
     </div>
 
     <footer>
-        &copy; 2026 Diamond Public School, Jalalpur | UDISE: 10161700208
+        &copy; 2026 Diamond Public School, Jalalpur (UDISE: 10161700208) &bull; Managed by SEWCT
     </footer>
+
+    <script>
+        function filterCards(id, btn) {
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            document.querySelectorAll('.container .card').forEach(card => {
+                card.style.display = (id === 'all' || card.id === id) ? 'block' : 'none';
+            });
+        }
+
+        function openDrawer(category) {
+            document.getElementById('categorySelect').value = category;
+            const titles = {
+                homework: '+ Add Homework',
+                update: '+ Add Update',
+                exam: '+ Add Exam Schedule',
+                vacation: '+ Add Vacation Notice'
+            };
+            document.getElementById('drawerTitle').innerText = titles[category] || '+ Add Post';
+            document.getElementById('noticeModal').style.display = 'flex';
+        }
+
+        function openGalleryDrawer() {
+            document.getElementById('galleryModal').style.display = 'flex';
+        }
+
+        function openLeaderDrawer() {
+            document.getElementById('leaderModal').style.display = 'flex';
+        }
+
+        function closeModals() {
+            document.querySelectorAll('.modal-overlay').forEach(m => m.style.display = 'none');
+        }
+    </script>
 
 </body>
 </html>
