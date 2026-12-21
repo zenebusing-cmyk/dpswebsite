@@ -18,6 +18,7 @@ class Notice(models.Model):
     def __str__(self):
         return f"{self.get_category_display()} - {self.title}"
 
+
 class Leadership(models.Model):
     ROLE_CHOICES = [
         ('Director', 'Director'),
@@ -26,11 +27,12 @@ class Leadership(models.Model):
     role = models.CharField(max_length=20, choices=ROLE_CHOICES, unique=True)
     name = models.CharField(max_length=100)
     qualification = models.CharField(max_length=100, blank=True)
-    photo = models.ImageField(upload_to='leadership/')
+    photo = models.ImageField(upload_to='leadership/', blank=True, null=True)
     message = models.TextField(blank=True)
 
     def __str__(self):
         return f"{self.role}: {self.name}"
+
 
 class TourPhoto(models.Model):
     album = models.CharField(max_length=150, default="Campus & Events", help_text="e.g., Patna Tour, Annual Function")
@@ -40,6 +42,7 @@ class TourPhoto(models.Model):
 
     def __str__(self):
         return self.title
+
 
 class FeeStructure(models.Model):
     class_group = models.CharField(max_length=100, help_text="e.g., Nursery, LKG, UKG, Class 1, Class 5")
@@ -54,7 +57,8 @@ class FeeStructure(models.Model):
 
     def __str__(self):
         return f"{self.class_group} - {self.tuition_fee}"
-    
+
+
 class StaffMember(models.Model):
     name = models.CharField(max_length=100)
     designation = models.CharField(max_length=100, help_text="e.g., Assistant Principal, Teacher In-Charge, TGT Science, PRT")
@@ -89,6 +93,7 @@ class SchoolRoutine(models.Model):
     def __str__(self):
         return "Campus Assembly & Daily Routine"
 
+
 class AdmissionInquiry(models.Model):
     STATUS_CHOICES = [
         ('new', 'New Inquiry'),
@@ -109,3 +114,98 @@ class AdmissionInquiry(models.Model):
 
     def __str__(self):
         return f"{self.student_name} ({self.applying_for_class}) - {self.phone}"
+
+
+class Student(models.Model):
+    CLASS_CHOICES = [
+        ('Nursery', 'Nursery'), ('LKG', 'LKG'), ('UKG', 'UKG'),
+        ('Class 1', 'Class 1'), ('Class 2', 'Class 2'), ('Class 3', 'Class 3'),
+        ('Class 4', 'Class 4'), ('Class 5', 'Class 5'), ('Class 6', 'Class 6'),
+        ('Class 7', 'Class 7'), ('Class 8', 'Class 8'),
+    ]
+    admission_no = models.CharField(max_length=30, unique=True, help_text="e.g., DPS-2026-01")
+    name = models.CharField(max_length=100)
+    father_name = models.CharField(max_length=100)
+    mother_name = models.CharField(max_length=100, blank=True)
+    student_class = models.CharField(max_length=30, choices=CLASS_CHOICES)
+    roll_no = models.CharField(max_length=20)
+    dob = models.DateField(help_text="Used as Student Login Password (YYYY-MM-DD)")
+    phone = models.CharField(max_length=20, help_text="Parent WhatsApp number (e.g., 919876543210)")
+    address = models.CharField(max_length=200, blank=True)
+    photo = models.ImageField(upload_to='students/', blank=True, null=True)
+
+    def __str__(self):
+        return f"{self.name} ({self.admission_no} - {self.student_class})"
+
+
+class StudentFeeRecord(models.Model):
+    STATUS_CHOICES = [
+        ('paid', 'Paid'),
+        ('partial', 'Partially Paid'),
+        ('due', 'Payment Due'),
+    ]
+    student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name='fee_records')
+    title = models.CharField(max_length=100, help_text="e.g., April–June Tuition & Transport")
+    total_amount = models.DecimalField(max_digits=8, decimal_places=2)
+    paid_amount = models.DecimalField(max_digits=8, decimal_places=2, default=0)
+    due_date = models.DateField(blank=True, null=True)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='due')
+    reminder_note = models.CharField(max_length=200, blank=True, help_text="e.g., Please clear before Half-Yearly Exams")
+    updated_at = models.DateTimeField(auto_now=True)
+
+    @property
+    def balance_due(self):
+        return max(self.total_amount - self.paid_amount, 0)
+
+    def __str__(self):
+        return f"{self.student.name} - {self.title} (Due: ₹{self.balance_due})"
+
+
+class ExamResult(models.Model):
+    student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name='results')
+    exam_name = models.CharField(max_length=100, help_text="e.g., Half-Yearly Exam 2026, Annual Exam 2026")
+    session = models.CharField(max_length=30, default="2026-27")
+    discipline_grade = models.CharField(max_length=10, default="A", help_text="A+, A, B, C")
+    drawing_grade = models.CharField(max_length=10, default="A")
+    gk_oral_grade = models.CharField(max_length=10, default="A")
+    attendance_days = models.CharField(max_length=30, blank=True, help_text="e.g., 105 / 112 Days")
+    teacher_remarks = models.CharField(max_length=200, default="Keep up the good work!")
+    published_at = models.DateTimeField(auto_now_add=True)
+
+    @property
+    def total_max_marks(self):
+        return sum(s.max_marks for s in self.subjects.all())
+
+    @property
+    def total_obtained_marks(self):
+        return sum(s.marks_obtained for s in self.subjects.all())
+
+    @property
+    def percentage(self):
+        if self.total_max_marks == 0:
+            return 0
+        return round((self.total_obtained_marks / self.total_max_marks) * 100, 2)
+
+    @property
+    def grade(self):
+        pct = self.percentage
+        if pct >= 90: return "A+"
+        elif pct >= 80: return "A"
+        elif pct >= 70: return "B+"
+        elif pct >= 60: return "B"
+        elif pct >= 50: return "C"
+        elif pct >= 33: return "D"
+        return "Needs Improvement"
+
+    def __str__(self):
+        return f"{self.student.name} - {self.exam_name} ({self.percentage}%)"
+
+
+class SubjectMark(models.Model):
+    result = models.ForeignKey(ExamResult, on_delete=models.CASCADE, related_name='subjects')
+    subject_name = models.CharField(max_length=80)
+    max_marks = models.PositiveIntegerField(default=100)
+    marks_obtained = models.PositiveIntegerField()
+
+    def __str__(self):
+        return f"{self.subject_name}: {self.marks_obtained}/{self.max_marks}"

@@ -1,0 +1,113 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ student.name }} | Student Portal</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root { --cream: #f7f5f0; --cream-dark: #ede9df; --sage: #677b66; --sage-dark: #4f614e; --sage-light: #e4e9e2; --coral: #e07a5f; --ink: #1e2620; --muted: #5c665e; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.6; }
+        nav { background: var(--sage-dark); color: white; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .wrap { max-width: 1120px; margin: 28px auto; padding: 0 20px; }
+        .profile-banner { background: white; border-radius: 22px; padding: 24px; border: 1px solid var(--cream-dark); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; margin-bottom: 24px; }
+        .avatar { width: 76px; height: 76px; border-radius: 50%; background: var(--sage-light); color: var(--sage-dark); font-size: 1.8rem; font-weight: 800; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+        .card { background: white; border-radius: 22px; padding: 24px; border: 1px solid var(--cream-dark); }
+        .card h2 { font-size: 1.18rem; font-weight: 800; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--cream-dark); }
+        .item { background: var(--cream); padding: 14px; border-radius: 14px; margin-bottom: 12px; }
+        .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; background: var(--sage-light); color: var(--sage-dark); }
+        .pill-due { background: #fee2e2; color: #b91c1c; }
+        .pill-paid { background: #dcfce7; color: #166534; }
+        .btn { display: inline-block; background: var(--coral); color: white; text-decoration: none; padding: 8px 16px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-top: 8px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <strong>🎓 Diamond Public School — Student Dashboard</strong>
+        <div style="display: flex; gap: 12px; align-items: center;">
+            <a href="/" style="color: #e4e9e2; text-decoration: none; font-size: 0.88rem; font-weight: 600;">Home</a>
+            <a href="/student-logout/" style="background: var(--coral); color: white; padding: 6px 14px; border-radius: 999px; text-decoration: none; font-size: 0.84rem; font-weight: 700;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="wrap">
+        <!-- Student Details Card -->
+        <div class="profile-banner">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <div class="avatar">
+                    {% if student.photo %}<img src="{{ student.photo.url }}" alt="{{ student.name }}">{% else %}{{ student.name|slice:":1"|upper }}{% endif %}
+                </div>
+                <div>
+                    <span class="pill">{{ student.student_class }} &bull; Roll No: {{ student.roll_no }}</span>
+                    <h1 style="font-size: 1.5rem; font-weight: 800; margin-top: 4px;">{{ student.name }}</h1>
+                    <p style="font-size: 0.88rem; color: var(--muted);">Adm No: <strong>{{ student.admission_no }}</strong> &bull; Father: {{ student.father_name }} &bull; Phone: {{ student.phone }}</p>
+                </div>
+            </div>
+            <div style="text-align: right; background: {% if total_due > 0 %}#fee2e2{% else %}#dcfce7{% endif %}; padding: 14px 20px; border-radius: 16px;">
+                <small style="font-weight: 700; color: var(--ink);">Total Fee Balance Due</small>
+                <div style="font-size: 1.5rem; font-weight: 800; color: {% if total_due > 0 %}#b91c1c{% else %}#166534{% endif %};">₹{{ total_due }}</div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- Fee & Reminders Section -->
+            <div class="card">
+                <h2>💰 Fee Ledger &amp; Due Reminders</h2>
+                {% for fee in fee_records %}
+                    <div class="item" style="border-left: 4px solid {% if fee.balance_due > 0 %}#dc2626{% else %}#16a34a{% endif %};">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                            <strong>{{ fee.title }}</strong>
+                            <span class="pill {% if fee.balance_due > 0 %}pill-due{% else %}pill-paid{% endif %}">{{ fee.get_status_display }}</span>
+                        </div>
+                        <p style="font-size: 0.86rem;">Total: <strong>₹{{ fee.total_amount }}</strong> &bull; Paid: <strong>₹{{ fee.paid_amount }}</strong> &bull; Due: <strong style="color: #b91c1c;">₹{{ fee.balance_due }}</strong></p>
+                        {% if fee.due_date %}<p style="font-size: 0.8rem; color: var(--muted);">Due Date: {{ fee.due_date|date:"M d, Y" }}</p>{% endif %}
+                        {% if fee.reminder_note %}<p style="font-size: 0.82rem; color: #b91c1c; font-weight: 600; margin-top: 4px;">🔔 {{ fee.reminder_note }}</p>{% endif %}
+                    </div>
+                {% empty %}
+                    <p style="color: var(--muted);">No fee records added yet.</p>
+                {% endfor %}
+            </div>
+
+            <!-- Exam Results & Marksheet Download -->
+            <div class="card">
+                <h2>🏆 Exam Results &amp; Marksheets</h2>
+                {% for res in results %}
+                    <div class="item">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <strong>{{ res.exam_name }} ({{ res.session }})</strong>
+                            <span class="pill pill-paid">Grade: {{ res.grade }}</span>
+                        </div>
+                        <p style="font-size: 0.88rem; margin-top: 4px;">
+                            Marks: <strong>{{ res.total_obtained_marks }} / {{ res.total_max_marks }}</strong> ({{ res.percentage }}%)
+                        </p>
+                        <p style="font-size: 0.82rem; color: var(--muted);">Activities: Discipline ({{ res.discipline_grade }}), Drawing ({{ res.drawing_grade }}), GK ({{ res.gk_oral_grade }})</p>
+                        <a href="{% url 'marksheet_view' res.id %}" class="btn">📄 View / Download Marksheet</a>
+                    </div>
+                {% empty %}
+                    <p style="color: var(--muted);">No exam results published yet.</p>
+                {% endfor %}
+            </div>
+
+            <!-- Class Daily Homework -->
+            <div class="card">
+                <h2>📚 Daily Homework ({{ student.student_class }})</h2>
+                {% for hw in homeworks %}
+                    <div class="item">
+                        <span class="pill">{{ hw.subject|default:"Homework" }}</span>
+                        <span class="pill">{{ hw.created_at|date:"M d" }}</span>
+                        <strong style="display: block; margin-top: 6px;">{{ hw.title }}</strong>
+                        {% if hw.description %}<p style="font-size: 0.86rem; margin-top: 4px;">{{ hw.description }}</p>{% endif %}
+                        {% if hw.attachment %}<a href="{{ hw.attachment.url }}" target="_blank" class="btn" style="background: var(--sage-dark);">📎 Download File</a>{% endif %}
+                    </div>
+                {% empty %}
+                    <p style="color: var(--muted);">No homework posted for {{ student.student_class }} today.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
