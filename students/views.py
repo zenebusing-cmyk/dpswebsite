@@ -291,7 +291,6 @@ def marksheet_view(request, result_id):
     )
     whatsapp_url = f"https://whatsapp.com{clean_phone}&text={quote(wa_text)}"
 
-
     return render(request, 'marksheet.html', {
         'result': result,
         'student': result.student,
