@@ -289,7 +289,8 @@ def marksheet_view(request, result_id):
         f"Activities: Discipline ({result.discipline_grade}), Drawing ({result.drawing_grade}), GK ({result.gk_oral_grade})\n"
         f"Remarks: {result.teacher_remarks}"
     )
-    whatsapp_url = f"https://wa.me{clean_phone}?text={quote(wa_text)}"
+    whatsapp_url = f"https://whatsapp.com{clean_phone}&text={quote(wa_text)}"
+
 
     return render(request, 'marksheet.html', {
         'result': result,
